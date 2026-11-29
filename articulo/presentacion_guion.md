@@ -196,7 +196,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > **Cómo leer la gráfica:** a la izquierda, el porcentaje de piezas retenidas por exceso de peso en tres grupos de rollos. La barra gris es de enero a octubre y la roja, de noviembre y diciembre.
 >
-> [Barra del centro.] Si el rollo excede el peso de su orden y no se divide, **se retiene casi la mitad de las veces: 49 % y 61 %**. [Derecha.] Si se divide, solo el 0.3 %.
+> [Barra del centro.] Si el rollo excede el peso de su orden y no se divide, **se retiene el 48.7 % de las veces de enero a octubre, y el 60.8 % en noviembre y diciembre**. [Derecha.] Si se divide, solo el 0.3 % en los dos periodos.
 >
 > Eso equivale a **hasta ~790 retenciones y ~19,700 t evitables en diez meses**. Es un máximo. El costo: por cada 100 rollos divididos aparecen ~3 retenciones por peso bajo, a cambio de ~48 menos por peso alto.
 >
@@ -204,7 +204,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *Por qué la planteamos así:* Viene de separar las retenciones por peso de las de defecto (lámina 2). Sin esa separación, esta oportunidad habría quedado escondida dentro de "calidad". Mostramos el costo para no vender solo la parte buena.
 
-*De dónde sale:* Notebook 05, sección 5 (oportunidad: ~790 retenciones, ~19,700 t). Notebook 08, H1 (resultados/08_evaluacion_prueba.csv: 60.8 % contra 0.10 %) y sección 4 (balance: −48 / +3 por cada 100).
+*De dónde sale:* Notebook 05, sección 5 (oportunidad: ~790 retenciones, ~19,700 t). Notebook 08, H1 (resultados/08_evaluacion_prueba.csv: 60.8 %; divididos 0.34 %, recalculado sobre base_analitica.parquet) y sección 4 (balance: −48 / +3 por cada 100).
 
 **Preguntas que podrían hacer:**
 
@@ -420,7 +420,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 ## R4 · Respaldo (si preguntan)
 **El examen final de noviembre y diciembre: criterios escritos antes de abrirlo**
 
-- Peso: 60.8 % retenidos sin dividir contra 0.10 % divididos · **se sostiene**
+- Peso: 60.8 % retenidos sin dividir contra 0.3 % divididos · **se sostiene**
 - El MC4 no mejora la predicción del bending · **se sostiene**
 - Los datos del Skinpass sí la mejoran · **no se sostiene** (−6.1)
 - Arranque del rodillo: −156 kN · **se sostiene**
@@ -430,7 +430,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 > Aquí está el examen completo. Antes de abrir noviembre y diciembre escribimos cinco afirmaciones y qué resultado contaría como "se sostiene".
 >
-> Uno: el 60.8 % de los rollos que exceden su orden y no se dividen se retuvo, contra 0.10 % de los que sí se dividieron. Se sostiene.
+> Uno: el 60.8 % de los rollos que exceden su orden y no se dividen se retuvo, contra 0.3 % de los que sí se dividieron. Se sostiene.
 >
 > Dos: el MC4 no mejoró la predicción del bending; incluso la empeoró 1.2 puntos. Se sostiene.
 >
