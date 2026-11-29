@@ -188,23 +188,23 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 ## 7 · Hallazgo 3: la oportunidad (1:30)
 **La mayor oportunidad no es del acero: la mitad de los rollos que exceden el peso de su orden y no se dividen se retienen**
 
-*Figura:* `figuras/08_intervencion_A.png`
+*Figura:* `figuras/08_peso_dividir.png`
 
 **Guion (lo que decimos):**
 
 > **Encontramos que** **cuando un rollo excede el peso de su orden y no se divide, se retiene casi la mitad de las veces.**
 >
-> **Cómo leer la gráfica:** a la izquierda, el porcentaje de piezas retenidas por exceso de peso en tres grupos de rollos. La barra gris es de enero a octubre y la roja, de noviembre y diciembre.
+> **Cómo leer la gráfica:** son los rollos que pesan más de lo que pide su orden. Arriba, los que no se dividen; abajo, los que sí. La barra es el porcentaje que se retuvo por exceso de peso, de enero a octubre.
 >
-> [Barra del centro.] Si el rollo excede el peso de su orden y no se divide, **se retiene el 48.7 % de las veces de enero a octubre, y el 60.8 % en noviembre y diciembre**. [Derecha.] Si se divide, solo el 0.3 % en los dos periodos.
+> [Barra roja.] **Si no se divide, se retiene el 48.7 %: 798 de 1,638.** [Barra azul.] Si se divide, solo el 0.3 %: 46 de 14,000. En noviembre y diciembre se repitió: 60.8 % contra 0.3 %.
 >
-> Eso equivale a **hasta ~790 retenciones y ~19,700 t evitables en diez meses**. Es un máximo. El costo: por cada 100 rollos divididos aparecen ~3 retenciones por peso bajo, a cambio de ~48 menos por peso alto.
+> [Recuadro.] Eso equivale a **hasta ~790 retenciones y ~19,700 t evitables en diez meses**. Es un máximo, porque supone que todos esos rollos se podían dividir o reasignar.
 >
-> [Panel derecho.] Este responde cuánto tendría que durar una prueba en planta para confirmarlo. En el eje horizontal están las semanas de prueba y en el vertical, la probabilidad de que la prueba demuestre el efecto si es real. La meta es 0.8, la línea punteada. **Si la regla reduce las retenciones a la mitad (línea naranja), con 4 semanas lo veríamos 84 de cada 100 veces.** El detalle de la prueba lo vemos en la lámina 11.
+> El costo: por cada 100 rollos divididos aparecen ~3 retenciones por peso bajo, a cambio de ~48 menos por peso alto.
 
 *Por qué la planteamos así:* Viene de separar las retenciones por peso de las de defecto (lámina 2). Sin esa separación, esta oportunidad habría quedado escondida dentro de "calidad". Mostramos el costo para no vender solo la parte buena.
 
-*De dónde sale:* Notebook 05, sección 5 (oportunidad: ~790 retenciones, ~19,700 t). Notebook 08, H1 (resultados/08_evaluacion_prueba.csv: 60.8 %; divididos 0.34 %, recalculado sobre base_analitica.parquet) y sección 4 (balance: −48 / +3 por cada 100).
+*De dónde sale:* Figura: Notebook 08, celda «Figura para presentar» (figuras/08_peso_dividir.png). Enero-octubre: 798 de 1,638 retenidas sin dividir (48.7 %) contra 46 de 14,000 divididas (0.3 %); noviembre-diciembre: 257 de 423 (60.8 %) contra 9 de 2,610 (0.3 %). Notebook 05, sección 5 (oportunidad: ~790 retenciones, ~19,700 t). Notebook 08, H1 (resultados/08_evaluacion_prueba.csv: 60.8 %; divididos 0.34 %, recalculado sobre base_analitica.parquet) y sección 4 (balance: −48 / +3 por cada 100).
 
 **Preguntas que podrían hacer:**
 
@@ -312,7 +312,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > ¿Por qué al azar rollo por rollo y no por familia de producto? Porque una sola familia concentra el 31 % de los casos. Si sorteamos por familias, con pocas familias no podríamos ver nada: detectaríamos el efecto solo 11 de cada 100 veces. **Rollo por rollo lo detectamos 84 de cada 100 en cuatro semanas.**
 >
-> Ese 84 de cada 100 sale del panel derecho de la lámina 7. Simulamos la prueba sobre semanas reales de 2025: la línea naranja supone que la regla reduce las retenciones a la mitad y cruza la meta de 80 de cada 100 en la cuarta semana.
+> Ese 84 de cada 100 no lo elegimos a ojo: simulamos la prueba muchas veces sobre semanas reales de 2025. Si la regla reduce las retenciones a la mitad, con 4 semanas la prueba lo muestra claramente 84 de cada 100 veces; la meta habitual es 80. La gráfica está en el respaldo R6.
 >
 > Y para no causar otro problema, vigilamos las retenciones por peso bajo y los días de espera. Si suben, se detiene la prueba.
 >
@@ -470,3 +470,22 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Respalda la lámina 10.
 
 *De dónde sale:* Notebook 06 (resultados/06_dml.csv).
+
+## R6 · Respaldo (si preguntan)
+**El patrón del peso se repitió en noviembre y diciembre, y con 4 semanas de prueba se podría confirmar**
+
+*Figura:* `figuras/08_intervencion_A.png`
+
+**Guion (lo que decimos):**
+
+> **Encontramos que** el patrón se repite en los dos periodos, y que una prueba de 4 semanas bastaría para confirmarlo.
+>
+> **Cómo leer la gráfica:** a la izquierda, el porcentaje de piezas retenidas por exceso de peso en tres grupos; gris, enero a octubre; rojo, noviembre y diciembre. A la derecha, semanas de prueba contra la probabilidad de que la prueba demuestre el efecto.
+>
+> [Izquierda.] Sin dividir: 48.7 % y 60.8 %. Divididos: 0.3 % en los dos periodos. Si el rollo cabe en su orden, prácticamente nunca se retiene por peso.
+>
+> [Derecha.] **Si la regla reduce las retenciones a la mitad (línea naranja), con 4 semanas lo veríamos 84 de cada 100 veces.** Por familias de producto (PRAM) sería solo 11 de cada 100.
+
+*Por qué la planteamos así:* Es la gráfica original del Notebook 08. Sale de la lámina 7 para que esa lámina tenga un solo mensaje; aquí queda para quien pregunte por el periodo de prueba o por la duración del ensayo.
+
+*De dónde sale:* Notebook 08 (figuras/08_intervencion_A.png; resultados/08_evaluacion_prueba.csv, 08_potencia_A_por_rollo.csv, 08_potencia_A.csv).
