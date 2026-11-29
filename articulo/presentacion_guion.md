@@ -100,22 +100,24 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 - Modelo 1: solo el producto y la orden → Modelo 2: + datos del MC4 → Modelo 3: + datos del Skinpass
 - Lo que mejora la predicción al agregar cada bloque es lo que ese bloque "explica"
 - Algoritmo: **LightGBM** (muchos árboles de decisión combinados); lo confirmamos con Ridge y Random Forest
-- Probamos en **campañas de rodillo distintas** a las de entrenamiento (581 campañas)
-- Guardamos **noviembre y diciembre** sin tocar, como examen final
+- **Entrenar y validar:** enero a octubre, 43,175 piezas en 581 campañas, repartidas en 5 grupos de campañas
+- **Prueba final:** noviembre y diciembre, 8,724 piezas, usadas una sola vez al terminar
 
 **Guion (lo que decimos):**
 
-> El método es sencillo de explicar. Usamos **LightGBM, un algoritmo de machine learning que combina cientos de árboles de decisión pequeños**; es de los más usados con datos de planta. Armamos un modelo que solo conoce el producto y la orden. Luego le agregamos todo lo que sabemos del rollo en el MC4: corona, acuñamiento, errores de espesor y ancho, temperaturas y días de espera. Después, lo que sabemos del Skinpass: rodillo, operador, campaña.
+> Usamos **LightGBM, un algoritmo de machine learning que combina cientos de árboles de decisión pequeños**. Primero armamos un modelo que solo conoce el producto y la orden. Luego le agregamos todo lo que sabemos del rollo en el MC4: corona, acuñamiento, errores de espesor y ancho, temperaturas y días de espera. Después, lo que sabemos del Skinpass: rodillo, operador y campaña.
 >
 > Si al agregar el MC4 la predicción mejora mucho, el MC4 importa. **Si casi no mejora, importa poco.**
 >
-> Para no engañarnos, siempre medimos con campañas de rodillo que el modelo no había visto. En 2025 hubo 581 campañas: el modelo aprende con unas y lo calificamos con otras que nunca vio. Así no puede "memorizar" una campaña.
+> Así dividimos los datos. Para este análisis usamos las 51,899 piezas que corrieron en modo Elongación, y las separamos por fecha: **de enero a octubre (43,175 piezas) para entrenar y validar**, y **noviembre y diciembre (8,724 piezas) para la prueba final**.
 >
-> Además, dejamos noviembre y diciembre guardados como un examen final. No los usamos para nada hasta terminar.
+> Dentro de enero a octubre validamos por campañas de rodillo. Repartimos las 581 campañas en 5 grupos. El modelo aprende con 4 grupos y lo calificamos con el quinto, que nunca vio, y lo repetimos 5 veces cambiando el grupo. Así cada pieza se califica con un modelo que no conocía su campaña y no puede memorizarla.
+>
+> Al final, con los modelos ya decididos, los probamos una sola vez con noviembre y diciembre.
 
-*Por qué la planteamos así:* Esta lámina no estaba en el borrador anterior. La agregamos porque sin ella el público no sabe qué significa "explica poco". Evitamos términos como R² y usamos "cuánto mejora la predicción".
+*Por qué la planteamos así:* Sin esta lámina el público no sabe qué significa "explica poco" ni con qué datos se calificó. Evitamos términos como R² y usamos "cuánto mejora la predicción".
 
-*De dónde sale:* Modelos anidados M1 a M4: Notebook 04. Prueba por campaña: Notebook 04, sección 3.1. Noviembre y diciembre reservados: Notebook 03 (particiones) y Notebook 08.
+*De dónde sale:* Modelos anidados M1 a M4: Notebook 04. Validación en 5 grupos de campañas (GroupKFold por campaña): Notebook 04, sección 3.1. División por fecha, 51,899 piezas en modo Elongación: 43,175 de enero a octubre y 8,724 de noviembre y diciembre: Notebook 03 (particiones), comprobado sobre data/analitica/base_analitica.parquet. Prueba final: Notebook 08.
 
 **Preguntas que podrían hacer:**
 
