@@ -135,13 +135,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 > **Con el algoritmo obtuvimos esto:** **al darle los datos del MC4, la predicción del bending mejora solo 1.3 puntos de cada 100; con los datos del Skinpass mejora 13, unas 10 veces más.**
 >
-> **Cómo leer la gráfica:** son los modelos de la lámina anterior. Cada barra es cuánto mejora la predicción al agregarle a la base (modelo 1) los datos del MC4 (modelo 2, naranja) o los del Skinpass (modelo 3, azul). A la izquierda está el bending y a la derecha, la fuerza.
+> **Cómo leer la gráfica:** cada barra es cuánto mejora la predicción frente al modelo base. Naranja, con datos del MC4; azul, con datos del Skinpass. Izquierda, bending; derecha, fuerza.
 >
-> [Señalar el texto arriba de cada panel.] El punto de partida, solo con producto, espesor, ancho y peso: en el bending no anticipa nada, cero de 100. En la fuerza ya anticipa 27, porque la fuerza depende mucho del espesor y del ancho.
+> [Panel izquierdo.] **La barra naranja apenas se ve: +1.3.** La azul llega a +13.
 >
-> [Panel derecho.] En la fuerza, el MC4 agrega 0.6 puntos: casi nada. El Skinpass incluso queda en −2.4: lo que parecía aportar venía de reconocer la campaña, y con campañas nuevas desaparece.
->
-> Estos números salen de la validación con enero a octubre, y la prueba con noviembre y diciembre lo confirmó: ahí el MC4 tampoco mejoró la predicción.
+> [Panel derecho.] En la fuerza, el MC4 agrega solo +0.6. El Skinpass queda en −2.4: con campañas nuevas no ayuda.
 >
 > **No decimos que el MC4 no importe; decimos que, con lo que se mide hoy, no ayuda a anticipar.**
 
