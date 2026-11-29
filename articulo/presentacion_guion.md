@@ -199,8 +199,6 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 > [Barra roja.] **Si no se divide, se retiene el 48.7 %: 798 de 1,638.** [Barra azul.] Si se divide, solo el 0.3 %: 46 de 14,000. En noviembre y diciembre se repitió: 60.8 % contra 0.3 %.
 >
 > [Recuadro.] Eso equivale a **hasta ~790 retenciones y ~19,700 t evitables en diez meses**. Es un máximo, porque supone que todos esos rollos se podían dividir o reasignar.
->
-> El costo: por cada 100 rollos divididos aparecen ~3 retenciones por peso bajo, a cambio de ~48 menos por peso alto.
 
 *Por qué la planteamos así:* Viene de separar las retenciones por peso de las de defecto (lámina 2). Sin esa separación, esta oportunidad habría quedado escondida dentro de "calidad". Mostramos el costo para no vender solo la parte buena.
 
@@ -210,7 +208,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 - **¿Por qué no se dividen esos rollos?** No lo sabemos: el motivo no se registra. Es uno de los datos que pedimos empezar a guardar, porque sin él no sabemos cuántos de esos rollos realmente se podían dividir.
 - **¿Las 790 retenciones son seguras?** No; es el máximo posible. Supone que todos los rollos que exceden su orden se podían dividir o reasignar. El número real será menor, y la prueba de la lámina 11 sirve justamente para medirlo.
-- **¿Dividir no crea otro problema?** Sí, un poco: al dividir, algunas piezas quedan por debajo del peso mínimo. Por cada 100 rollos que se dividen aparecen unas 3 retenciones por peso bajo, pero se evitan unas 48 por peso alto. Por eso la prueba vigila ese efecto.
+- **¿Dividir no crea otro problema?** Sí, uno pequeño. Al dividir un rollo, a veces una de las dos piezas queda más ligera que el mínimo que pide la orden, y se retiene por peso bajo. Pero el saldo es muy favorable: por cada 100 rollos que se dividen se evitan unas 48 retenciones por exceso de peso y aparecen unas 3 por peso bajo. Por eso la prueba vigila también las retenciones por peso bajo.
 - **¿Por qué en noviembre y diciembre fue peor, 61 %?** No lo investigamos a fondo. Lo importante es que el patrón se mantuvo en datos que no usamos para encontrarlo: los que no se dividen se retienen mucho y los que se dividen, casi nunca.
 
 ## 8 · Por qué creerlo (1:30)
