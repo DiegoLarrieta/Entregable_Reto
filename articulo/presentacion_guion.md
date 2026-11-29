@@ -66,27 +66,24 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 - **¿Por qué separar las retenciones por peso de las de defecto?** Porque no son un problema del acero. Según la Propuesta metodológica, entre el 70 y el 80 % de los rollos retenidos por peso sí cumplían su tolerancia en el MC4. Si las mezclamos con los defectos, parecería que el MC4 causa defectos cuando en realidad es un tema de planeación.
 - **Si el MC4 hace casi 150 mil rollos, ¿por qué solo 58 mil piezas en el Skinpass?** Porque no todos los rollos del MC4 van al Skinpass; muchos van a otros destinos. Y un rollo puede dar más de una pieza en el Skinpass: las 57,099 piezas unidas vienen de 48,143 rollos.
 
-## 3 · La pregunta que sí podemos responder (1:00)
-**Los datos históricos no permiten probar recetas nuevas, pero sí medir cuánto de lo que pasa en el Skinpass ya venía del MC4**
+## 3 · La pregunta que sí podemos responder (1:30)
+**No podemos probar recetas nuevas, pero sí medir si lo que trae el rollo del MC4 ayuda a anticipar el Skinpass**
 
-- Comparamos rollos **del mismo producto**, para que el producto no confunda los resultados
-- **A. Esfuerzo:** cuánto se aleja la fuerza y el bending reales de lo programado (el preset)
-- **B. Defectos:** cuántas piezas se retienen por un defecto físico, aparte de las de peso
-- Si lo que viene del MC4 explica mucho, vale la pena ajustar la receta según el MC4; si explica poco, no
+*Figura:* `figuras/01_producto_vs_dentro.png`
 
 **Guion (lo que decimos):**
 
-> ¿Por qué no respondimos directamente "cuál es la mejor receta"? Porque en la historia cada producto siempre corrió con su receta. **Nunca se probaron recetas distintas para un mismo producto**, así que los datos no pueden decirnos qué pasaría con una receta nueva.
+> La pregunta original era cuál es la mejor receta. Con datos históricos no se puede responder, porque cada producto siempre corrió con su receta. Lo que sí podemos medir es **si lo que trae el rollo del MC4 ayuda a anticipar cuánto corrige el Skinpass y cuántos defectos salen**.
 >
-> Lo que sí podemos medir es esto: entre rollos del mismo producto, ¿lo que trae el rollo del MC4 (su corona, temperaturas, espesor) ayuda a anticipar cuánto tiene que corregir el Skinpass y cuántos defectos salen?
+> **Cómo leer la gráfica:** cada barra son 100 partes de diferencia entre piezas. Gris: lo que se explica solo con saber el producto. Azul: lo que varía entre rollos del mismo producto.
 >
-> Si la respuesta es "mucho", tiene sentido ajustar la receta según cómo llega el rollo. Si es "poco", la oportunidad está en otro lado.
+> [Desviación de la fuerza.] **84 de 100 lo explica el producto.** Por eso comparamos siempre rollos del mismo producto: si no, el producto se lleva todo.
 >
-> Comparamos dentro del mismo producto porque **el producto por sí solo explica el 84 % de las diferencias en fuerza**. Si mezclamos productos, aparecen relaciones que en realidad son solo diferencias entre productos.
+> [Corona.] **91 de 100 varía dentro del mismo producto.** O sea, el MC4 sí trae diferencias entre rollos que podrían explicar algo. En la siguiente lámina vemos cómo lo medimos.
 
-*Por qué la planteamos así:* Pasamos de una pregunta de "receta óptima", que los datos no pueden contestar, a una que sí pueden contestar y que sigue sirviendo para la misma decisión: ¿vale la pena adaptar la receta a la entrada? Así quedó escrita en la Propuesta de Validación Metodológica.
+*Por qué la planteamos así:* Pasamos de una pregunta de "receta óptima", que los datos no pueden contestar, a una que sí pueden contestar y que sirve para la misma decisión. La gráfica justifica las dos decisiones clave: comparar dentro del mismo producto (84) y que el MC4 tenía variación para explicar algo (91).
 
-*De dónde sale:* Pregunta: Propuesta de Validación Metodológica, sección 1. 84 %: Notebook 01 (resultados/01_varianza_entre_dentro.csv). Relaciones falsas al mezclar productos (de −0.42 a −0.05): Notebook 02.
+*De dónde sale:* Pregunta: Propuesta de Validación Metodológica, sección 1. Figura: Notebook 01, celda «Figura para presentar» (figuras/01_producto_vs_dentro.png), a partir de resultados/01_varianza_entre_dentro.csv. Es la versión simplificada del mapa de calor de la lámina R2.
 
 **Preguntas que podrían hacer:**
 
