@@ -125,26 +125,32 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 ## 5 · Hallazgo 1 (2:00)
 **Saber cómo llegó el rollo del MC4 casi no ayuda a anticipar cuánto corrige el Skinpass**
 
-*Figura:* `figuras/04_validacion_campana.png`
+*Figura:* `figuras/04_aporte_por_bloque.png`
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** cada par de barras es un modelo, y de izquierda a derecha le vamos agregando información: primero producto y orden, luego el MC4, luego el Skinpass. La altura es cuánto logra anticipar, de 0 a 100. **Fíjense solo en las barras azules**: son la prueba con campañas que el modelo nunca vio. A la izquierda está el bending; a la derecha, la fuerza.
+> **Qué están viendo:** la pregunta es sencilla. Si al modelo le damos todo lo que sabemos del rollo en el MC4, ¿adivina mejor cuánto va a tener que corregir el Skinpass? Cada barra dice **cuántos puntos mejora la predicción, de cada 100**, al agregar un tipo de información. La naranja es el MC4 y la azul, los datos del propio Skinpass. A la izquierda está el bending y a la derecha, la fuerza.
 >
-> [Señalar "M2 + MC4".] Al agregar el MC4, la barra **casi no se mueve: anticipa menos de 1.5 de cada 100 partes**. [Señalar "M3 + Skinpass".] Con los datos del propio Skinpass sube a unas 12.
+> [Señalar el texto arriba de cada panel.] Este es el punto de partida. Con solo saber el producto, el espesor, el ancho y el peso, en el bending no anticipamos nada: cero de 100. En la fuerza ya anticipamos 27 de 100, porque la fuerza depende mucho del espesor y del ancho.
 >
-> En la fuerza pasa lo mismo: el MC4 agrega menos de 1 punto. Con los defectos, igual. Y en noviembre y diciembre se confirmó.
+> [Panel izquierdo, barra naranja.] Ahora le agregamos todo el MC4: corona, acuñamiento, errores de espesor y de ancho, temperaturas y días de espera. La predicción del bending **mejora solo 1.3 puntos de 100**. [Barra azul.] Con los datos del Skinpass, en cambio, mejora 13: **unas 10 veces más que con el MC4**.
 >
-> **No decimos que el MC4 no importe; decimos que no ayuda a anticipar.**
+> [Panel derecho.] En la fuerza, el MC4 agrega 0.6 puntos: casi nada. Y el Skinpass incluso queda en −2.4. Lo que parecía aportar venía de reconocer la campaña, y en campañas nuevas desaparece.
+>
+> Todo esto lo calificamos con campañas de rodillo que el modelo nunca vio, y en noviembre y diciembre se confirmó.
+>
+> **No decimos que el MC4 no importe; decimos que, con lo que se mide hoy, no ayuda a anticipar.**
 
-*Por qué la planteamos así:* Es la respuesta directa a la pregunta, por eso va antes de la mitad de la presentación. Traducimos "puntos de R²" a "partes de 100" para que se entienda sin estadística.
+*Por qué la planteamos así:* Es la respuesta directa a la pregunta, por eso va antes de la mitad de la presentación. Traducimos "puntos de R²" a "partes de 100" para que se entienda sin estadística. La gráfica se rehízo para presentar: muestra solo cuánto agrega cada bloque, con el número del MC4 destacado en naranja.
 
-*De dónde sale:* Notebook 04, sección 3.1 (resultados/04_validacion_por_campana.csv): MC4 +1.3, Skinpass +11.8 en campañas no vistas. Defectos: Notebook 05 (resultados/05_gbdt_anidados.csv). Examen final: Notebook 08, H2 (−1.2).
+*De dónde sale:* Figura: Notebook 04, sección 3.1, celda «Figura para presentar» (figuras/04_aporte_por_bloque.png), hecha a partir de resultados/04_validacion_por_campana.csv. Bending: MC4 +1.3 y Skinpass +13.0 sobre la base. Fuerza: base 27, MC4 +0.6 y Skinpass −2.4. Defectos: Notebook 05 (resultados/05_gbdt_anidados.csv). Examen final: Notebook 08, H2 (−1.2).
 
 **Preguntas que podrían hacer:**
 
 - **¿Entonces la corona y las temperaturas del MC4 no importan?** No decimos eso. Decimos que la variación que hubo en 2025, dentro de un mismo producto, no ayuda a anticipar cuánto corrige el Skinpass. Puede ser que esas diferencias sean demasiado pequeñas para notarse, o que el control del Skinpass ya las compense. Con estos datos no podemos distinguir entre las dos.
 - **Si el Skinpass anticipa 12 de 100, ¿qué pasa con las otras 88?** No se pueden anticipar con los datos que hay. Faltan cosas que probablemente explican mucho: la planeza real de la lámina, los ajustes que hace el operador y la velocidad. Por eso recomendamos registrarlas.
+- **Si la espera entre líneas da +49 kN, ¿por qué el MC4 solo agrega 0.6 puntos en la fuerza?** Porque las dos cosas son ciertas a la vez. El efecto de la espera es real, pero pequeño comparado con lo mucho que varía la desviación de fuerza: entre rollos del mismo producto, la desviación típica es de unos 490 kN, y 49 kN es una décima parte de eso. Un efecto real puede ser demasiado pequeño para mejorar mucho una predicción.
+- **¿Por qué la base del bending anticipa cero?** Porque el bending casi no depende del producto: el 93 % de sus diferencias ocurre entre rollos del mismo producto. Saber el producto, el espesor y el ancho no ayuda a anticiparlo.
 - **¿Y para los defectos, cuánto mejora el MC4?** Nada. Por ejemplo, en la etiqueta automática de defectos el modelo sin MC4 detecta 9.7 veces mejor que el azar; al agregar el MC4 queda en 9.3. En las retenciones que registra el inspector tampoco mejora.
 
 ## 6 · Hallazgo 2 (1:30)
