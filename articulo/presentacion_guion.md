@@ -103,7 +103,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
       →
       3**+ datos del Skinpass**rodillo, campaña, operador
     Si del paso 1 al 2 la predicción casi no mejora, **el MC4 aporta poco**.
-    Algoritmo: LightGBM · calificado con campañas de rodillo que el modelo no vio
+    Algoritmo: LightGBM · Entrenamiento y validación: enero–octubre · Prueba: noviembre–diciembre
 
 **Guion (lo que decimos):**
 
@@ -113,7 +113,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > En cada paso medimos cuánto mejora la predicción. **Si al agregar el MC4 casi no mejora, el MC4 aporta poco.**
 >
-> Y para que el modelo no haga trampa, siempre lo calificamos con campañas de rodillo que no vio al aprender.
+> Entrenamos y validamos con los datos de enero a octubre, y probamos con noviembre y diciembre, que el modelo nunca vio.
 
 *Por qué la planteamos así:* Una sola idea visual: tres capas de información y la regla para leer el resultado. El detalle de cómo se dividieron los datos queda en las preguntas, por si lo piden.
 
