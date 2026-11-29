@@ -95,23 +95,23 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 - **¿Por qué el análisis de esfuerzo es solo en modo Elongación?** Porque en modo Fuerza el preset de fuerza viene en 0: no hay un valor programado contra el cual medir la desviación. Esas piezas sí entran en el análisis de defectos.
 
 ## 4 · Cómo lo medimos (1:00)
-**Le dimos al modelo la información por capas y medimos cuánto mejora en cada paso**
+**Comparamos tres modelos: lo que mejora el 2 o el 3 frente al 1 es lo que aporta esa información**
 
-      1**Producto y orden**espesor, ancho, peso
-      →
-      2**+ datos del MC4**corona, acuñamiento, errores de espesor y ancho, temperaturas, espera
-      →
-      3**+ datos del Skinpass**rodillo, campaña, operador
-    Si del paso 1 al 2 la predicción casi no mejora, **el MC4 aporta poco**.
+      1**Base: producto y orden**espesor, ancho, peso
+      vs
+      2**Base + datos del MC4**corona, acuñamiento, errores de espesor y ancho, temperaturas, espera
+      vs
+      3**Base + datos del Skinpass**rodillo, campaña, operador
+    Si el modelo 2 casi no mejora frente al 1, **el MC4 aporta poco**.
     Algoritmo: LightGBM · Entrenamiento y validación: enero–octubre · Prueba: noviembre–diciembre
 
 **Guion (lo que decimos):**
 
-> Para medirlo usamos **LightGBM, un algoritmo de machine learning**, y le dimos la información por capas.
+> Para medirlo usamos **LightGBM, un algoritmo de machine learning**, y armamos tres modelos que intentan anticipar cuánto corrige el Skinpass.
 >
-> [Caja 1.] Primero, solo el producto y la orden: espesor, ancho y peso. [Caja 2.] Luego, todo lo que sabemos del rollo en el MC4. [Caja 3.] Después, lo del Skinpass: rodillo, campaña y operador.
+> [Caja 1.] El modelo base solo conoce el producto y la orden: espesor, ancho y peso. [Caja 2.] El segundo es la base más todo lo que sabemos del rollo en el MC4. [Caja 3.] El tercero es la base más lo del Skinpass: rodillo, campaña y operador.
 >
-> En cada paso medimos cuánto mejora la predicción. **Si al agregar el MC4 casi no mejora, el MC4 aporta poco.**
+> Comparamos el 2 y el 3 contra la base. **Si el modelo con el MC4 casi no mejora, el MC4 aporta poco.**
 >
 > Entrenamos y validamos con los datos de enero a octubre, y probamos con noviembre y diciembre, que el modelo nunca vio.
 
@@ -133,15 +133,15 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** la pregunta es sencilla. Si al modelo le damos todo lo que sabemos del rollo en el MC4, ¿adivina mejor cuánto va a tener que corregir el Skinpass? Cada barra dice **cuántos puntos mejora la predicción, de cada 100**, al agregar un tipo de información. La naranja es el MC4 y la azul, los datos del propio Skinpass. A la izquierda está el bending y a la derecha, la fuerza.
+> **Con el algoritmo obtuvimos esto:** **al darle los datos del MC4, la predicción del bending mejora solo 1.3 puntos de cada 100; con los datos del Skinpass mejora 13, unas 10 veces más.**
 >
-> [Señalar el texto arriba de cada panel.] Este es el punto de partida. Con solo saber el producto, el espesor, el ancho y el peso, en el bending no anticipamos nada: cero de 100. En la fuerza ya anticipamos 27 de 100, porque la fuerza depende mucho del espesor y del ancho.
+> **Cómo leer la gráfica:** son los modelos de la lámina anterior. Cada barra es cuánto mejora la predicción al agregarle a la base (modelo 1) los datos del MC4 (modelo 2, naranja) o los del Skinpass (modelo 3, azul). A la izquierda está el bending y a la derecha, la fuerza.
 >
-> [Panel izquierdo, barra naranja.] Ahora le agregamos todo el MC4: corona, acuñamiento, errores de espesor y de ancho, temperaturas y días de espera. La predicción del bending **mejora solo 1.3 puntos de 100**. [Barra azul.] Con los datos del Skinpass, en cambio, mejora 13: **unas 10 veces más que con el MC4**.
+> [Señalar el texto arriba de cada panel.] El punto de partida, solo con producto, espesor, ancho y peso: en el bending no anticipa nada, cero de 100. En la fuerza ya anticipa 27, porque la fuerza depende mucho del espesor y del ancho.
 >
-> [Panel derecho.] En la fuerza, el MC4 agrega 0.6 puntos: casi nada. Y el Skinpass incluso queda en −2.4. Lo que parecía aportar venía de reconocer la campaña, y en campañas nuevas desaparece.
+> [Panel derecho.] En la fuerza, el MC4 agrega 0.6 puntos: casi nada. El Skinpass incluso queda en −2.4: lo que parecía aportar venía de reconocer la campaña, y con campañas nuevas desaparece.
 >
-> Todo esto lo calificamos con campañas de rodillo que el modelo nunca vio, y en noviembre y diciembre se confirmó.
+> Estos números salen de la validación con enero a octubre, y la prueba con noviembre y diciembre lo confirmó: ahí el MC4 tampoco mejoró la predicción.
 >
 > **No decimos que el MC4 no importe; decimos que, con lo que se mide hoy, no ayuda a anticipar.**
 
@@ -194,7 +194,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** a la izquierda, el porcentaje de piezas retenidas por exceso de peso en tres grupos de rollos. La barra gris es de enero a octubre y la roja, de noviembre y diciembre.
+> **Encontramos que** **cuando un rollo excede el peso de su orden y no se divide, se retiene casi la mitad de las veces.**
+>
+> **Cómo leer la gráfica:** a la izquierda, el porcentaje de piezas retenidas por exceso de peso en tres grupos de rollos. La barra gris es de enero a octubre y la roja, de noviembre y diciembre.
 >
 > [Barra del centro.] Si el rollo excede el peso de su orden y no se divide, **se retiene casi la mitad de las veces: 49 % y 61 %**. [Derecha.] Si se divide, solo el 0.3 %.
 >
@@ -248,7 +250,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** a la izquierda, cada renglón es un método distinto: LightGBM como lo usamos, LightGBM con mejor ajuste, Ridge (una regresión lineal, lo más simple) y Random Forest (otro tipo de árboles). La barra es cuánto agrega el MC4: azul para el bending, naranja para la fuerza.
+> **Con cuatro métodos distintos obtuvimos lo mismo:** **el MC4 casi no ayuda a anticipar.**
+>
+> **Cómo leer la gráfica:** a la izquierda, cada renglón es un método distinto: LightGBM como lo usamos, LightGBM con mejor ajuste, Ridge (una regresión lineal, lo más simple) y Random Forest (otro tipo de árboles). La barra es cuánto agrega el MC4: azul para el bending, naranja para la fuerza.
 >
 > **Ninguna barra azul pasa de 1.5**, y la naranja llega a 4 como máximo. **Cambie el método que cambie, el resultado se mantiene.**
 >
@@ -361,7 +365,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** a la izquierda, cuántos productos tienen cada nivel de error en el preset de fuerza (68 productos). A la derecha, ese error contra el espesor; cada punto es un producto.
+> **Encontramos que** el preset de fuerza se equivoca distinto en cada producto, y depende del espesor.
+>
+> **Cómo leer la gráfica:** a la izquierda, cuántos productos tienen cada nivel de error en el preset de fuerza (68 productos). A la derecha, ese error contra el espesor; cada punto es un producto.
 >
 > **En la mayoría, la fuerza real queda por debajo de la programada.** Además, **los productos delgados se pasan y los gruesos se quedan cortos**.
 >
@@ -382,7 +388,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** cada renglón es una variable y cada columna, una forma de agrupar las piezas. El número es qué porcentaje de las diferencias explica ese grupo. La última columna es lo que queda dentro del mismo producto.
+> **Encontramos que** el MC4 sí varía entre rollos del mismo producto; simplemente no se refleja en el Skinpass.
+>
+> **Cómo leer la gráfica:** cada renglón es una variable y cada columna, una forma de agrupar las piezas. El número es qué porcentaje de las diferencias explica ese grupo. La última columna es lo que queda dentro del mismo producto.
 >
 > **La desviación de fuerza tiene 84 en "Producto"**: casi todo depende del producto. Por eso comparamos dentro de producto.
 >
@@ -399,7 +407,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** cinco paneles. En el eje horizontal está la posición de la pieza en la campaña. Cada punto es la diferencia en kN contra las piezas 21 a 40; por eso ahí vale cero.
+> **Encontramos que** la fuerza arranca baja en cada campaña de rodillo y que el bending baja a lo largo de la campaña.
+>
+> **Cómo leer la gráfica:** cinco paneles. En el eje horizontal está la posición de la pieza en la campaña. Cada punto es la diferencia en kN contra las piezas 21 a 40; por eso ahí vale cero.
 >
 > [Fuerza real.] **Arranca 78 kN abajo y se normaliza hacia la pieza 20**: es el asentamiento del rodillo.
 >
@@ -449,7 +459,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** cada renglón responde "si subo esta variable, ¿cuánto cambia la probabilidad de un defecto?". La X negra es la comparación simple; el punto es nuestro método, que controla lo demás.
+> **Encontramos que** la fuerza alta va junto con más defectos de forma, pero al controlar lo demás el efecto desaparece.
+>
+> **Cómo leer la gráfica:** cada renglón responde "si subo esta variable, ¿cuánto cambia la probabilidad de un defecto?". La X negra es la comparación simple; el punto es nuestro método, que controla lo demás.
 >
 > [Primer renglón.] **La comparación simple dice que más fuerza va con más defectos; nuestro método da cero.**
 >
