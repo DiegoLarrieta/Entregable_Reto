@@ -6,7 +6,8 @@ Versión visual: subpágina «Presentación» del artifact. Lenguaje sencillo; c
 
 - **MC4 (Molino Caliente 4):** La línea donde se lamina el rollo en caliente. Es lo que el rollo "trae" al llegar al Skinpass: corona, espesor, temperaturas.
 - **Skinpass:** La línea que le da al rollo un último paso en frío para dejarlo plano y con la elongación pedida.
-- **Preset:** Lo que el sistema programa antes de que pase la pieza (fuerza, bending, tensiones). La "receta".
+- **Receta:** La configuración con la que el Skinpass procesa cada producto: la elongación objetivo y los valores programados de fuerza, bending y tensiones. La pregunta de Ternium es si conviene ajustarla según cómo llega cada rollo del MC4.
+- **Preset:** Los valores de la receta que el sistema programa antes de que pase cada pieza (fuerza, bending, tensiones). Lo real se compara contra el preset.
 - **Fuerza y bending:** La fuerza con la que el rodillo aprieta la lámina y la flexión que se le da al rodillo para compensar la forma. Se miden en kN.
 - **Desviación:** Lo real menos lo programado. Mide cuánto tuvo que corregir el Skinpass.
 - **Campaña de rodillo:** Todas las piezas que pasan con el mismo par de rodillos de trabajo, desde que se instala hasta que se cambia.
