@@ -196,7 +196,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > Eso equivale a **hasta ~790 retenciones y ~19,700 t evitables en diez meses**. Es un máximo. El costo: por cada 100 rollos divididos aparecen ~3 retenciones por peso bajo, a cambio de ~48 menos por peso alto.
 >
-> El panel derecho lo vemos en la lámina 11.
+> [Panel derecho.] Este responde cuánto tendría que durar una prueba en planta para confirmarlo. En el eje horizontal están las semanas de prueba y en el vertical, la probabilidad de que la prueba demuestre el efecto si es real. La meta es 0.8, la línea punteada. **Si la regla reduce las retenciones a la mitad (línea naranja), con 4 semanas lo veríamos 84 de cada 100 veces.** El detalle de la prueba lo vemos en la lámina 11.
 
 *Por qué la planteamos así:* Viene de separar las retenciones por peso de las de defecto (lámina 2). Sin esa separación, esta oportunidad habría quedado escondida dentro de "calidad". Mostramos el costo para no vender solo la parte buena.
 
