@@ -99,12 +99,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 - Modelo 1: solo el producto y la orden → Modelo 2: + datos del MC4 → Modelo 3: + datos del Skinpass
 - Lo que mejora la predicción al agregar cada bloque es lo que ese bloque "explica"
+- Algoritmo: **LightGBM** (muchos árboles de decisión combinados); lo confirmamos con Ridge y Random Forest
 - Probamos en **campañas de rodillo distintas** a las de entrenamiento (581 campañas)
 - Guardamos **noviembre y diciembre** sin tocar, como examen final
 
 **Guion (lo que decimos):**
 
-> El método es sencillo de explicar. Armamos un modelo que solo conoce el producto y la orden. Luego le agregamos todo lo que sabemos del rollo en el MC4. Después, lo que sabemos del Skinpass: rodillo, operador, campaña.
+> El método es sencillo de explicar. Usamos **LightGBM, un algoritmo de machine learning que combina cientos de árboles de decisión pequeños**; es de los más usados con datos de planta. Armamos un modelo que solo conoce el producto y la orden. Luego le agregamos todo lo que sabemos del rollo en el MC4: corona, acuñamiento, errores de espesor y ancho, temperaturas y días de espera. Después, lo que sabemos del Skinpass: rodillo, operador, campaña.
 >
 > Si al agregar el MC4 la predicción mejora mucho, el MC4 importa. **Si casi no mejora, importa poco.**
 >
@@ -244,7 +245,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> **Qué están viendo:** a la izquierda, cada renglón es un método distinto. La barra es cuánto agrega el MC4: azul para el bending, naranja para la fuerza.
+> **Qué están viendo:** a la izquierda, cada renglón es un método distinto: LightGBM como lo usamos, LightGBM con mejor ajuste, Ridge (una regresión lineal, lo más simple) y Random Forest (otro tipo de árboles). La barra es cuánto agrega el MC4: azul para el bending, naranja para la fuerza.
 >
 > **Ninguna barra azul pasa de 1.5**, y la naranja llega a 4 como máximo. **Cambie el método que cambie, el resultado se mantiene.**
 >
