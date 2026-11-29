@@ -31,6 +31,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Pregunta: reto planteado por Ternium (entrega 1) y Propuesta de Validación Metodológica. Respuesta: síntesis de los notebooks 04 a 09.
 
+**Preguntas que podrían hacer:**
+
+- **¿Qué es exactamente "la receta" del Skinpass?** Es el preset: la fuerza, el bending y las tensiones que el sistema programa para cada producto antes de que pase la pieza. Lo que Ternium quería saber es si conviene cambiar ese preset según cómo llega cada rollo.
+- **¿Por qué solo 2025?** Son los datos que Ternium nos compartió: los registros del MC4 y del Skinpass de enero a diciembre de 2025. Un año completo alcanza para ver campañas de rodillo, cambios de producto y temporadas.
+
 ## 2 · De dónde viene el problema (1:30)
 **Ternium nos preguntó qué ajustes del Skinpass dan la mejor calidad según cómo llega cada rollo**
 
@@ -54,6 +59,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Pregunta: reto de Ternium (docs/entregas/entrega1). 4,415 piezas, 82,510 t y 1,846 piezas por peso: Propuesta metodológica, comprobadas en el Notebook 00 (resultados/00_cifras_propuesta.csv). 57,099 de 58,786 piezas unidas por el número de material (Material Salida MC4 = Material Entrada SKP): Notebook 00.
 
+**Preguntas que podrían hacer:**
+
+- **¿Qué pasó con el otro 3 %? ¿Por qué no lo pudieron unir?** Son 1,687 piezas y las revisamos por grupos. 1,059 (el 63 %) pasaron por el Skinpass en los primeros días de enero (la mitad, en los primeros 2 días). Vienen de rollos que se laminaron en el MC4 en diciembre de 2024, y nuestros datos del MC4 empiezan el 31 de diciembre de 2024: su rollo existe, pero no está en la base. 75 tienen un número de material con otra numeración (empieza con 2B o 3B en lugar de 4A); lo más probable es que vengan de otra línea y nunca pasaron por el MC4 de Pesquería. Las 553 restantes son en su mayoría reprocesos (63 %), piezas que vuelven a entrar al Skinpass y probablemente traen un número nuevo, que ya no es el del rollo original del MC4. Esto último es nuestra lectura de los datos; habría que confirmarlo con Ternium.
+- **¿Ese 3 % cambia los resultados?** Muy poco, pero lo reportamos. En esas piezas hay más retenciones (20 % contra 7.5 % en general) porque muchas son reprocesos. En total contienen 343 de las 4,415 retenciones (7.8 %). Como comparamos dentro del mismo producto y la mayoría son de enero o reprocesos, no esperamos que cambie la conclusión sobre el MC4.
+- **¿Por qué separar las retenciones por peso de las de defecto?** Porque no son un problema del acero. Según la Propuesta metodológica, entre el 70 y el 80 % de los rollos retenidos por peso sí cumplían su tolerancia en el MC4. Si las mezclamos con los defectos, parecería que el MC4 causa defectos cuando en realidad es un tema de planeación.
+- **Si el MC4 hace casi 150 mil rollos, ¿por qué solo 58 mil piezas en el Skinpass?** Porque no todos los rollos del MC4 van al Skinpass; muchos van a otros destinos. Y un rollo puede dar más de una pieza en el Skinpass: las 57,099 piezas unidas vienen de 48,143 rollos.
+
 ## 3 · La pregunta que sí podemos responder (1:00)
 **Los datos históricos no permiten probar recetas nuevas, pero sí medir cuánto de lo que pasa en el Skinpass ya venía del MC4**
 
@@ -76,6 +88,12 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Pregunta: Propuesta de Validación Metodológica, sección 1. 84 %: Notebook 01 (resultados/01_varianza_entre_dentro.csv). Relaciones falsas al mezclar productos (de −0.42 a −0.05): Notebook 02.
 
+**Preguntas que podrían hacer:**
+
+- **¿Por qué no usaron la velocidad, la rugosidad del rodillo o la planeza?** Porque no existen en la base. Las columnas de forma final, código de forma, reflectividad e intensidad tienen 0 registros, y no hay velocidad ni rugosidad. Es una de las limitaciones principales y por eso, al final, recomendamos empezar a registrarlas.
+- **¿Qué cuenta como "mismo producto"?** Misma norma, mismo grado de salida, misma familia (PRAM) y mismo rango de espesor. Es la combinación que define cómo se programa el Skinpass.
+- **¿Por qué el análisis de esfuerzo es solo en modo Elongación?** Porque en modo Fuerza el preset de fuerza viene en 0: no hay un valor programado contra el cual medir la desviación. Esas piezas sí entran en el análisis de defectos.
+
 ## 4 · Cómo lo medimos (1:00)
 **Comparamos predicciones con y sin la información del MC4, y probamos en campañas y meses que el modelo no había visto**
 
@@ -97,6 +115,12 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Esta lámina no estaba en el borrador anterior. La agregamos porque sin ella el público no sabe qué significa "explica poco". Evitamos términos como R² y usamos "cuánto mejora la predicción".
 
 *De dónde sale:* Modelos anidados M1 a M4: Notebook 04. Prueba por campaña: Notebook 04, sección 3.1. Noviembre y diciembre reservados: Notebook 03 (particiones) y Notebook 08.
+
+**Preguntas que podrían hacer:**
+
+- **¿Qué tipo de modelo usaron?** El principal es LightGBM, un método que combina muchos árboles de decisión; es de los más usados para datos de planta porque capta relaciones no lineales. Para no depender de él, repetimos todo con modelos más simples (regresión) y con otro tipo de árboles (lámina 9).
+- **¿Por qué no entrenar con todo el año?** Porque entonces no tendríamos un examen honesto. Si el modelo ya vio noviembre y diciembre, no podemos saber si funciona con datos nuevos.
+- **¿Por qué calificar con campañas que el modelo no vio, y no con piezas al azar?** Porque las piezas de una misma campaña se parecen mucho. Si mezclamos piezas al azar, el modelo reconoce la campaña y parece que acierta, pero solo está memorizando. Es la trampa 3 de la lámina 8.
 
 ## 5 · Hallazgo 1 (2:00)
 **Saber cómo llegó el rollo del MC4 casi no ayuda a anticipar cuánto corrige el Skinpass**
@@ -129,6 +153,12 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Notebook 04, sección 3.1 (resultados/04_validacion_por_campana.csv): MC4 +1.3, Skinpass +11.8 en campañas no vistas. Defectos: Notebook 05 (resultados/05_gbdt_anidados.csv). Examen final: Notebook 08, H2 (−1.2).
 
+**Preguntas que podrían hacer:**
+
+- **¿Entonces la corona y las temperaturas del MC4 no importan?** No decimos eso. Decimos que la variación que hubo en 2025, dentro de un mismo producto, no ayuda a anticipar cuánto corrige el Skinpass. Puede ser que esas diferencias sean demasiado pequeñas para notarse, o que el control del Skinpass ya las compense. Con estos datos no podemos distinguir entre las dos.
+- **Si el Skinpass anticipa 12 de 100, ¿qué pasa con las otras 88?** No se pueden anticipar con los datos que hay. Faltan cosas que probablemente explican mucho: la planeza real de la lámina, los ajustes que hace el operador y la velocidad. Por eso recomendamos registrarlas.
+- **¿Y para los defectos, cuánto mejora el MC4?** Nada. Por ejemplo, en la etiqueta automática de defectos el modelo sin MC4 detecta 9.7 veces mejor que el azar; al agregar el MC4 queda en 9.3. En las retenciones que registra el inspector tampoco mejora.
+
 ## 6 · Hallazgo 2 (1:30)
 **Lo que sí se nota: el inicio de cada campaña de rodillo y el tiempo que el rollo espera**
 
@@ -151,6 +181,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Responde la pregunta obvia del público: "si no es el MC4, ¿entonces qué?". El efecto del rodillo lo medimos comparando piezas dentro de la misma campaña. Así no se confunde con el producto ni con el operador.
 
 *De dónde sale:* Rodillo: Notebook 07 (resultados/07_posicion_campana.csv): fuerza real −78 kN en las primeras 10 piezas (rango −105 a −51); bending de +86 a −45 kN. Espera: Notebook 06 (resultados/06_dml.csv): +49 kN por desviación estándar (rango 40 a 59). La desviación estándar de la espera dentro del mismo producto es de 3.8 días.
+
+**Preguntas que podrían hacer:**
+
+- **¿Por qué un rollo que espera más necesita más fuerza?** No lo sabemos con certeza. Una explicación posible es que el acero cambia sus propiedades con el tiempo después de laminado, lo que en metalurgia se conoce como envejecimiento. Lo dejamos como pregunta para el equipo de metalurgia de Ternium; los datos solo muestran que pasa.
+- **¿Cómo saben que es el rodillo y no otra cosa?** Comparamos piezas dentro de la misma campaña, del mismo producto y ancho y con el mismo operador. Además hicimos una prueba de control: revisamos si las características del rollo del MC4 (corona, temperaturas) también cambian según la posición en la campaña. No cambian, así que la diferencia no viene de que lleguen rollos distintos al inicio.
+- **¿El arranque del rodillo afecta los defectos?** Hay una señal. Entre las piezas 61 y 80 de la campaña, la probabilidad de un defecto de forma sube unos 0.24 puntos porcentuales (margen de 0.06 a 0.41). Como el riesgo base es de 0.24 %, es aproximadamente el doble. Pero los defectos de forma son pocos (101 casos), así que lo tratamos como una pista y no como hallazgo principal. Además, no parece venir de que se aplique menos bending.
+- **¿Influye el diámetro del rodillo?** No. El diámetro cambia con cada rectificado y no mostró efecto en la fuerza ni en el bending.
 
 ## 7 · Hallazgo 3: la oportunidad (1:30)
 **La mayor oportunidad no es del acero: la mitad de los rollos que exceden el peso de su orden y no se dividen se retienen**
@@ -175,6 +212,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Notebook 05, sección 5 (oportunidad: ~790 retenciones, ~19,700 t). Notebook 08, H1 (resultados/08_evaluacion_prueba.csv: 60.8 % contra 0.10 %) y sección 4 (balance: −48 / +3 por cada 100).
 
+**Preguntas que podrían hacer:**
+
+- **¿Por qué no se dividen esos rollos?** No lo sabemos: el motivo no se registra. Es uno de los datos que pedimos empezar a guardar, porque sin él no sabemos cuántos de esos rollos realmente se podían dividir.
+- **¿Las 790 retenciones son seguras?** No; es el máximo posible. Supone que todos los rollos que exceden su orden se podían dividir o reasignar. El número real será menor, y la prueba de la lámina 11 sirve justamente para medirlo.
+- **¿Dividir no crea otro problema?** Sí, un poco: al dividir, algunas piezas quedan por debajo del peso mínimo. Por cada 100 rollos que se dividen aparecen unas 3 retenciones por peso bajo, pero se evitan unas 48 por peso alto. Por eso la prueba vigila ese efecto.
+- **¿Por qué en noviembre y diciembre fue peor, 61 %?** No lo investigamos a fondo. Lo importante es que el patrón se mantuvo en datos que no usamos para encontrarlo: los que no se dividen se retienen mucho y los que se dividen, casi nunca.
+
 ## 8 · Por qué creerlo (1:30)
 **Encontramos tres trampas que inflaban los resultados; si no las corregíamos, la conclusión habría sido la contraria**
 
@@ -198,6 +242,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Etiqueta de defecto (B1): Notebook 05. Desviación contra preset (73 %): Notebook 04, sección 1.1. Diámetro y campaña (24 → 12): Notebook 04, sección 3.1 (resultados/04_validacion_por_campana.csv).
 
+**Preguntas que podrían hacer:**
+
+- **¿Qué era exactamente la etiqueta automática?** Es una regla del sistema que marca un defecto cuando una medición del MC4, por ejemplo el ancho, sale de tolerancia. Como la regla usa las mismas mediciones que le dábamos al modelo, el modelo "adivinaba" perfecto. Al quitar esas mediciones, la detección bajó de 16 veces mejor que el azar a 9.
+- **¿Cómo se dieron cuenta de las trampas?** Los resultados eran demasiado buenos para ser ciertos. Cuando un modelo acierta mucho, revisamos qué información está usando y si esa información de verdad estaría disponible antes del resultado.
+
 ## 9 · Por qué creerlo (1:00)
 **Intentamos romper el resultado con cuatro métodos distintos y un examen final, y se sostuvo**
 
@@ -218,6 +267,12 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Contar lo que no se sostuvo y la excepción da más credibilidad que mostrar solo lo que salió bien. Los criterios del examen final se escribieron antes de abrirlo.
 
 *De dónde sale:* Cuatro métodos: Notebook 09 (resultados/09_ajuste_hiperparametros.csv, 09_otros_algoritmos.csv, 09_residuo.csv). Excepción C071TM (+17 puntos en fuerza): resultados/09_por_producto.csv. Examen final: Notebook 08 (resultados/08_evaluacion_prueba.csv).
+
+**Preguntas que podrían hacer:**
+
+- **¿Qué son Ridge y Random Forest?** Ridge es una regresión lineal, el modelo más simple. Random Forest es otro método de árboles, distinto de LightGBM. Si con métodos tan distintos sale lo mismo, el resultado no depende del método.
+- **¿Por qué el MC4 sí importa en el grado C071TM?** No lo sabemos. Solo 4 productos tienen suficientes piezas para hacer esta prueba, y dos de ellos son C071TM. Sería lo primero que revisaríamos con más datos.
+- **¿Por qué falló en noviembre y diciembre lo del Skinpass?** No lo sabemos con certeza. Una posibilidad es que en esos meses cambiaran los operadores o la mezcla de productos. Por eso no basamos ninguna recomendación en el operador.
 
 ## 10 · Qué implica y qué no (1:30)
 **Ajustar la receta según el MC4 tiene poco que ganar; si la fuerza causa defectos de forma, todavía no se puede saber**
@@ -240,6 +295,12 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Separar con claridad lo que se puede afirmar de lo que no evita que se tome una decisión con base en una relación que puede no ser causal.
 
 *De dónde sale:* Modo Fuerza (razón de momios 3.85): Notebook 05 (resultados/05_logistica_forma.csv). Fuerza → forma, sin efecto una vez controlado, y pruebas de control fallidas: Notebook 06 (resultados/06_dml.csv). Sin planeza: Propuesta metodológica, ajuste 4, y Notebook 00.
+
+**Preguntas que podrían hacer:**
+
+- **¿Entonces dejamos de usar el modo Fuerza?** No. Puede ser que el modo Fuerza se elija justamente para los rollos que ya vienen difíciles; en ese caso no es el modo el que causa el defecto. Primero hay que registrar por qué se elige el modo Fuerza.
+- **¿Qué son las "pruebas de control"?** Son preguntas cuya respuesta sabemos que debería ser cero. Por ejemplo, la fuerza no debería cambiar las retenciones por peso bajo, que dependen de la orden. Si el método encuentra un efecto ahí, nos avisa que hay algo que no estamos midiendo.
+- **¿Qué haría falta para saber si la fuerza causa defectos?** Medir la planeza a la salida, pieza por pieza, y registrar los ajustes del operador. Con eso se puede comparar rollos que llegan igual y reciben fuerza distinta.
 
 ## 11 · Qué proponemos probar (2:00)
 **Proponemos una prueba de 4 semanas: revisar en la planeación que cada rollo cabe en el peso de su orden**
@@ -267,6 +328,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Diseño y potencia: Notebook 08, secciones 4 a 6 (resultados/08_potencia_A_por_rollo.csv: 0.84 en 4 semanas; resultados/08_potencia_A.csv: 0.11 por familia). Cambio en el preset al inicio de la campaña: Notebook 08 (resultados/08_potencia_D_monitoreo.csv).
 
+**Preguntas que podrían hacer:**
+
+- **¿Por qué sortear y no aplicar la regla a todos?** Porque si se aplica a todos y las retenciones bajan, no sabríamos si fue por la regla o por otra cosa: la temporada, la mezcla de productos o un cambio de personal. Con el sorteo, los dos grupos viven lo mismo y la única diferencia es la regla.
+- **¿Qué necesita la planta para hacer la prueba?** Poder dividir o reasignar rollos en la planeación, una lista semanal de qué rollos entran a la regla y registrar qué se hizo con cada uno. No requiere cambiar equipo.
+- **¿Y si no se puede sortear?** Se puede aplicar la regla y comparar contra las semanas anteriores, pero es menos confiable, porque cualquier otro cambio en esas semanas se confundiría con el efecto de la regla.
+- **¿Qué significa "lo detectamos 84 de cada 100 veces"?** Si la regla de verdad reduce las retenciones a la mitad, una prueba de 4 semanas lo mostraría claramente en 84 de cada 100 repeticiones. La meta habitual es 80.
+
 ## 12 · Cierre (1:00)
 **Lo que sabemos, lo que no sabemos y lo que lo resolvería**
 
@@ -290,6 +358,10 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 *De dónde sale:* Guía de la presentación ("las tres frases"). Síntesis de los notebooks 04 a 09. Datos que faltan: Notebook 08, sección 6.
 
+**Preguntas que podrían hacer:**
+
+- **Si tuvieran más tiempo, ¿qué harían primero?** Tres cosas: revisar el grado C071TM, donde el MC4 sí parece importar; estudiar con metalurgia por qué la espera aumenta la fuerza; y, cuando haya planeza medida, volver a preguntar si la fuerza causa defectos de forma.
+
 ## R1 · Respaldo (si preguntan)
 **¿Por qué comparar dentro del mismo producto? El preset de fuerza se equivoca distinto en cada producto, y depende del espesor**
 
@@ -308,6 +380,10 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Justifica la decisión de la lámina 3 con datos.
 
 *De dónde sale:* Notebook 02, sección 8 (resultados/02_sesgo_preset_fuerza_por_producto.csv).
+
+**Preguntas que podrían hacer:**
+
+- **¿Por qué el preset de fuerza se queda corto en los productos gruesos?** No sabemos cómo calcula el preset el modelo del Skinpass; no está en los datos. Lo dejamos como pregunta para Ternium en el documento de preguntas al socio formador.
 
 ## R2 · Respaldo (si preguntan)
 **Sí había variación del MC4 que pudiera explicar algo: la corona cambia mucho entre rollos del mismo producto**
@@ -379,6 +455,10 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *Por qué la planteamos así:* Transparencia sobre el examen final.
 
 *De dónde sale:* Notebook 08, sección 2 (resultados/08_evaluacion_prueba.csv).
+
+**Preguntas que podrían hacer:**
+
+- **¿Por qué escribir los criterios antes?** Para no acomodar la interpretación al resultado. Si decides después qué cuenta como éxito, casi todo se puede presentar como éxito.
 
 ## R5 · Respaldo (si preguntan)
 **¿Por qué no decimos que la fuerza causa defectos? Al controlar lo demás, el efecto desaparece y las pruebas de control fallan**
