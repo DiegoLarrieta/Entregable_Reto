@@ -336,13 +336,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> Para cerrar, tres frases.
+> Para cerrar, tres ideas.
 >
-> Lo que sabemos: cómo llega el rollo del Molino Caliente explica muy poco de lo que corrige el Skinpass. Lo que sí se nota es el tiempo de espera y el arranque de cada campaña de rodillo.
+> **Lo que sabemos:** lo que trae el rollo del MC4 casi no ayuda a anticipar el Skinpass. Lo que sí pesa es el arranque del rodillo y el tiempo de espera.
 >
-> Lo que no sabemos: si la fuerza alta causa los defectos de forma.
+> **Lo que no sabemos:** si la fuerza alta causa los defectos de forma.
 >
-> Lo que lo resolvería: una prueba de cuatro semanas con la regla de peso, que podría evitar cientos de retenciones, y empezar a registrar tres datos: la planeza de salida, por qué se elige el modo Fuerza y qué ajustes hace el operador.
+> **Lo que proponemos:** una prueba de 4 semanas con la regla de peso, y empezar a medir la planeza de salida.
 >
 > Gracias. Con gusto respondemos sus preguntas.
 
