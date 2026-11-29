@@ -46,11 +46,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > Cuando revisamos por qué se retenían, nos llevamos una sorpresa: el 41 % de lo retenido no fue por un defecto del acero, sino porque el rollo pesaba más o menos de lo que pedía la orden. Por eso, desde el principio, separamos esas retenciones administrativas de los defectos físicos.
 >
-> Para responder unimos cada pieza del Skinpass con el rollo del Molino Caliente del que salió. Lo logramos en el 97 % de los casos.
+> El tercer número, 57,099, es nuestra base de trabajo. Para saber si lo que pasa en el Skinpass viene del Molino Caliente, primero hay que saber de qué rollo salió cada pieza. Unimos cada pieza del Skinpass con su rollo del MC4 usando el número de material, que es el mismo en las dos líneas. De las 58,786 piezas que pasaron por el Skinpass en 2025, logramos unir 57,099, el 97 %.
+>
+> Ese 97 % importa: significa que casi no perdimos información al unir las dos líneas. Todo lo que les vamos a mostrar sale de esas 57,099 piezas.
 
 *Por qué la planteamos así:* El problema no lo inventamos: es la pregunta que Ternium planteó al inicio del reto. Las cifras de retención vienen de la Propuesta de Validación Metodológica, y las comprobamos una por una contra los datos (todas coinciden). Mostramos el 41 % porque cambia la forma de ver el problema: no todo lo retenido es un problema de calidad.
 
-*De dónde sale:* Pregunta: reto de Ternium (docs/entregas/entrega1). 4,415 piezas, 82,510 t y 1,846 piezas por peso: Propuesta metodológica, comprobadas en el Notebook 00 (resultados/00_cifras_propuesta.csv). 57,099 piezas unidas: Notebook 00.
+*De dónde sale:* Pregunta: reto de Ternium (docs/entregas/entrega1). 4,415 piezas, 82,510 t y 1,846 piezas por peso: Propuesta metodológica, comprobadas en el Notebook 00 (resultados/00_cifras_propuesta.csv). 57,099 de 58,786 piezas unidas por el número de material (Material Salida MC4 = Material Entrada SKP): Notebook 00.
 
 ## 3 · La pregunta que sí podemos responder (1:00)
 **Los datos históricos no permiten probar recetas nuevas, pero sí medir cuánto de lo que pasa en el Skinpass ya venía del MC4**
@@ -88,7 +90,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > Si al agregar el MC4 la predicción mejora mucho, el MC4 importa. Si casi no mejora, importa poco.
 >
-> Para no engañarnos, siempre medimos con campañas de rodillo que el modelo no había visto, y dejamos noviembre y diciembre guardados como un examen final que solo abrimos al terminar.
+> Para no engañarnos, siempre medimos con campañas de rodillo que el modelo no había visto. En 2025 hubo 581 campañas: el modelo aprende con unas y lo calificamos con otras que nunca vio. Así no puede "memorizar" una campaña.
+>
+> Además, dejamos noviembre y diciembre guardados como un examen final. No los usamos para nada hasta terminar.
 
 *Por qué la planteamos así:* Esta lámina no estaba en el borrador anterior. La agregamos porque sin ella el público no sabe qué significa "explica poco". Evitamos términos como R² y usamos "cuánto mejora la predicción".
 
@@ -101,9 +105,19 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> Este es el resultado central. Piensen en todas las diferencias de bending entre rollos del mismo producto como 100 partes.
+> Este es el resultado central. Primero, cómo leer la gráfica.
 >
-> Con la información del MC4, el modelo anticipa menos de 1.5 de esas 100 partes. Con la información del propio Skinpass, unas 12. [Señalar en la gráfica: la barra del MC4 está casi en cero.]
+> Hay dos paneles. El de la izquierda es el bending y el de la derecha es la fuerza. En los dos medimos la desviación: cuánto se alejó lo real de lo programado.
+>
+> Cada par de barras es un modelo, de izquierda a derecha. "M1 controles" solo conoce el producto y la orden: espesor, ancho, peso y si el rollo se dividió. "M2 + MC4" le agrega todo lo del Molino Caliente. "M3 + Skinpass" le agrega lo del Skinpass: rodillo, operador y campaña. "M4 completo" tiene todo junto. "M3 sin operador" y "M3 sin diámetros" quitan una pieza a la vez, para ver cuál pesa.
+>
+> La altura de la barra dice qué tanto de las diferencias entre rollos del mismo producto logra anticipar el modelo, de 0 a 100. La barra gris es una prueba más fácil. La azul es la prueba estricta, con campañas de rodillo que el modelo nunca vio, y es la que vale.
+>
+> Ahora el resultado, en el panel izquierdo. Piensen en todas las diferencias de bending entre rollos del mismo producto como 100 partes. [Señalar la barra azul de "M2 + MC4".] Al agregar el MC4, la barra azul casi no se mueve: anticipa menos de 1.5 de esas 100 partes. [Señalar la barra azul de "M3 + Skinpass".] Al agregar el Skinpass, sube a unas 12.
+>
+> [Señalar "M3 sin operador".] Si quitamos al operador, la barra azul cae por debajo de cero. Eso quiere decir que, de lo que aporta el Skinpass, lo que más pesa es el operador.
+>
+> [Panel derecho.] En la fuerza, el primer modelo ya anticipa unas 27 de cada 100 partes, porque el espesor y el ancho de la orden ya dicen mucho. Agregar el MC4 sube menos de 1 punto.
 >
 > Con los defectos pasa lo mismo: agregar el MC4 no mejora la predicción de las retenciones por defecto físico.
 >
@@ -126,9 +140,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 > Si no es el MC4, ¿qué mueve el esfuerzo del Skinpass? Encontramos dos cosas.
 >
-> La primera es el rodillo. En las primeras 10 piezas de cada campaña, la fuerza es unos 78 kN más baja: el rodillo nuevo todavía se está asentando. Y a lo largo de la campaña el bending baja unos 130 kN. El preset no anticipa ese arranque, y ajustarlo es fácil.
+> La primera es el rodillo. [Primer número.] En las primeras 10 piezas de cada campaña, la fuerza real es unos 78 kN más baja que en las piezas 21 a 40 de esa misma campaña: el rodillo nuevo todavía se está asentando. El preset no anticipa ese arranque, y ajustarlo es fácil.
 >
-> La segunda es el tiempo de espera. Entre más días pasa el rollo entre el MC4 y el Skinpass, más fuerza necesita de la que el preset preveía: unos 49 kN más por cada 4 días, aproximadamente.
+> [Segundo número.] El bending, en cambio, empieza alto y va bajando. Entre el arranque y la pieza 80, más o menos, baja unos 130 kN. Esa baja sí viene del preset: el bending programado también baja, así que parece una práctica de operación.
+>
+> [Tercer número.] La segunda es el tiempo de espera. Un rollo espera en promedio entre 5 y 7 días entre el MC4 y el Skinpass. Entre más días espera, más fuerza necesita de la que el preset preveía: unos 49 kN más por cada 4 días, aproximadamente.
 >
 > Curiosamente, esa espera es la única "herencia" del MC4 que encontramos con un efecto claro.
 
@@ -145,7 +161,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 > Ahora, la oportunidad más grande que encontramos.
 >
-> Cuando un rollo pesa más de lo que pide su orden y no se divide, se retiene casi la mitad de las veces: 49 % de enero a octubre, y 61 % en el examen de noviembre y diciembre. Si se divide, la retención baja a 0.3 %. [Señalar el panel izquierdo.]
+> Panel izquierdo. Dividimos los rollos en tres grupos: los que caben en el peso de su orden, los que exceden ese peso y no se dividen, y los que lo exceden y sí se dividen. La altura de la barra es el porcentaje de piezas retenidas por exceso de peso. La barra gris es de enero a octubre; la roja, del examen de noviembre y diciembre.
+>
+> [Señalar la barra del centro.] Cuando un rollo pesa más de lo que pide su orden y no se divide, se retiene casi la mitad de las veces: 48.7 % de enero a octubre y 60.8 % en noviembre y diciembre. [Señalar la derecha.] Si se divide, baja a 0.3 %. [Señalar la izquierda.] Y si cabe en su orden, prácticamente nunca se retiene por peso.
+>
+> El panel derecho lo retomamos en la lámina 11. Muestra cuántas semanas de prueba harían falta para comprobarlo.
 >
 > Si se hubiera revisado en la planeación que cada rollo cabe en el peso de su orden, se habrían podido evitar hasta unas 790 retenciones y 19,700 toneladas en diez meses. Es un máximo: supone que todos esos rollos se podían dividir o reasignar.
 >
@@ -168,9 +188,9 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > Una: una de las etiquetas de defecto era una regla automática calculada con las mismas mediciones del MC4. Claro que el MC4 la "predecía": era la misma información. La quitamos.
 >
-> Dos: la desviación es lo real menos lo programado. Si le das al modelo lo programado, "explica" la desviación por pura resta. Lo separamos.
+> Dos: la desviación es lo real menos lo programado. Si le das al modelo lo programado, "explica" la desviación por pura resta: parecía que el Skinpass explicaba 73 de cada 100 partes del bending, y era aritmética. Lo separamos.
 >
-> Tres: el diámetro del rodillo identificaba cada campaña, así que el modelo memorizaba en vez de aprender. Por eso medimos siempre en campañas nuevas.
+> Tres: el diámetro del rodillo identificaba cada campaña, así que el modelo memorizaba en vez de aprender. En la prueba fácil, el Skinpass parecía anticipar 24 de cada 100 partes; con campañas nuevas, solo 12. Por eso medimos siempre en campañas nuevas.
 >
 > Si no hubiéramos corregido esto, habríamos concluido que el MC4 explica las retenciones. Es justo lo contrario de lo que pasa.
 
@@ -185,11 +205,15 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> También intentamos romper nuestro propio resultado. Usamos cuatro tipos de modelo distintos, desde uno muy simple hasta uno muy flexible. En todos, el MC4 aporta como máximo 1.5 de cada 100 partes.
+> También intentamos romper nuestro propio resultado.
 >
-> En el examen de noviembre y diciembre, cuatro de cinco hallazgos se sostuvieron. Uno no: ahí los datos del Skinpass, como el operador, tampoco mejoraron la predicción del bending. Lo decimos tal cual.
+> Panel izquierdo. Cada renglón es una forma distinta de medir cuánto aporta el MC4. Arriba, el modelo original. Debajo, el mismo modelo con mejor ajuste, luego dos tipos de modelo distintos (Ridge, que es una regresión sencilla, y Random Forest). Al final, dos pruebas de "residuo": darle el MC4 solo a lo que el modelo del Skinpass no pudo explicar. La barra azul es el bending y la naranja, la fuerza. La barra mide cuántas partes de cada 100 agrega el MC4.
 >
-> Y hay una excepción que vale la pena revisar: en dos productos del grado C071TM, el MC4 sí ayuda a anticipar la fuerza. Pero son solo dos productos, así que es una pista, no una conclusión.
+> En el bending, ninguna barra azul pasa de 1.5. En las de residuo incluso quedan negativas: agregar el MC4 empeora la predicción. En la fuerza, la barra más alta llega a 4 de cada 100, con Ridge. Es poco.
+>
+> Panel derecho. Repetimos la prueba en los 4 productos con más piezas; cada punto es un producto. En el bending, los puntos quedan entre −8 y +3, sin un patrón claro. En la fuerza hay dos puntos a la derecha, cerca de 17: son dos productos del grado C071TM, donde el MC4 sí ayuda a anticipar la fuerza. Pero son solo dos productos, así que es una pista para revisar, no una conclusión.
+>
+> Y en el examen de noviembre y diciembre, cuatro de cinco hallazgos se sostuvieron. Uno no: ahí los datos del Skinpass, como el operador, tampoco mejoraron la predicción del bending. Lo decimos tal cual. El detalle está en la lámina de respaldo R4.
 
 *Por qué la planteamos así:* Contar lo que no se sostuvo y la excepción da más credibilidad que mostrar solo lo que salió bien. Los criterios del examen final se escribieron antes de abrirlo.
 
@@ -211,7 +235,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > No significa que el MC4 no importe nunca: el tiempo de espera sí se nota.
 >
-> Y hay algo que no podemos afirmar. Las piezas con más fuerza, o las que corren en modo Fuerza, tienen más defectos de forma. Pero no sabemos si la fuerza causa el defecto o si al rollo que ya venía mal se le aplica más fuerza. Las pruebas de control que hicimos no pasaron, y eso indica que falta información. Para saberlo haría falta medir la planeza a la salida, y hoy no se registra.
+> Y hay algo que no podemos afirmar. Las piezas con más fuerza, o las que corren en modo Fuerza, tienen más defectos de forma: en modo Fuerza, la probabilidad de un defecto de forma es unas 4 veces mayor que en modo Elongación, comparando el mismo producto. Pero no sabemos si la fuerza causa el defecto o si al rollo que ya venía mal se le aplica más fuerza. Las pruebas de control que hicimos no pasaron, y eso indica que falta información. Para saberlo haría falta medir la planeza a la salida, y hoy no se registra.
 
 *Por qué la planteamos así:* Separar con claridad lo que se puede afirmar de lo que no evita que se tome una decisión con base en una relación que puede no ser causal.
 
@@ -233,7 +257,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 >
 > ¿Por qué al azar rollo por rollo y no por familia de producto? Porque una sola familia concentra el 31 % de los casos. Si sorteamos por familias, con pocas familias no podríamos ver nada: detectaríamos el efecto solo 11 de cada 100 veces. Rollo por rollo lo detectamos 84 de cada 100 en cuatro semanas.
 >
+> Ese 84 de cada 100 sale del panel derecho de la lámina 7. Simulamos la prueba sobre semanas reales de 2025: la línea naranja supone que la regla reduce las retenciones a la mitad y cruza la meta de 80 de cada 100 en la cuarta semana.
+>
 > Y para no causar otro problema, vigilamos las retenciones por peso bajo y los días de espera. Si suben, se detiene la prueba.
+>
+> Hay un segundo cambio, más sencillo: ajustar el preset de fuerza en las primeras piezas de cada campaña de rodillo, por el asentamiento que vimos en la lámina 6. Ese no necesita sorteo: se aplica y se observa durante 12 semanas, comparando contra el comportamiento de antes. Son 12 semanas porque hacen falta unas 160 campañas para ver el efecto con claridad.
 
 *Por qué la planteamos así:* Proponemos probar el hallazgo con más impacto y más fácil de aplicar. La duración no la elegimos a ojo: simulamos la prueba sobre semanas reales de 2025.
 
@@ -263,15 +291,19 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 *De dónde sale:* Guía de la presentación ("las tres frases"). Síntesis de los notebooks 04 a 09. Datos que faltan: Notebook 08, sección 6.
 
 ## R1 · Respaldo (si preguntan)
-**¿Por qué comparar dentro del mismo producto? El preset de fuerza se equivoca distinto en cada producto: de −32 % a +14 %**
+**¿Por qué comparar dentro del mismo producto? El preset de fuerza se equivoca distinto en cada producto, y depende del espesor**
 
 *Figura:* `figuras/02_sesgo_producto.png`
 
 **Guion (lo que decimos):**
 
-> Si nos preguntan por qué insistimos en comparar dentro del mismo producto: aquí se ve que el preset de fuerza tiene un error propio en cada producto. En unos se queda corto hasta 32 %, en otros se pasa 14 %. Y está ligado al espesor.
+> Si nos preguntan por qué insistimos en comparar dentro del mismo producto, esta es la razón.
 >
-> Si mezcláramos productos, ese error parecería un efecto del MC4.
+> Panel izquierdo. Cada barra cuenta productos. El eje horizontal dice cuánto se aleja, en promedio, la fuerza real de la programada en ese producto, en porcentaje. Revisamos los 68 productos con más de 200 piezas. La mayoría está a la izquierda del cero: la fuerza real queda por debajo de la programada. La mitad de los productos queda entre −26 % y −5 %, y los extremos van de −40 % a +42 %.
+>
+> Panel derecho. Cada punto es un producto; entre más grande, más piezas tiene. En el eje horizontal está el espesor. Los productos más delgados, de menos de unos 2.3 mm, tienden a quedar arriba del cero, y los gruesos, abajo. O sea, el error del preset depende del espesor.
+>
+> Si mezcláramos productos, ese error parecería un efecto del MC4. Por eso comparamos siempre dentro del mismo producto.
 
 *Por qué la planteamos así:* Justifica la decisión de la lámina 3 con datos.
 
@@ -284,7 +316,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> Si nos preguntan "¿y si el MC4 no explica nada porque no varía?": no es el caso. Por ejemplo, el 91 % de la variación de la corona ocurre entre rollos del mismo producto. Había variación del MC4, simplemente no se refleja en el Skinpass.
+> Si nos preguntan "¿y si el MC4 no explica nada porque no varía?", esta tabla lo responde.
+>
+> Cada renglón es una variable. Las primeras son del Skinpass (desviación de fuerza, de bending, fuerza real, elongación) y las demás, del MC4 (corona, acuñamiento, errores de ancho, espesor y temperatura). Cada columna es una forma de agrupar las piezas: por producto, por familia (PRAM), por programa del MC4, por programa del Skinpass y por campaña. El número dice qué porcentaje de las diferencias se explica solo con saber a qué grupo pertenece la pieza. Más oscuro, más alto.
+>
+> La última columna, a la derecha de la línea naranja, es lo que queda dentro del mismo producto. Ahí vemos dos cosas. La desviación de fuerza tiene 84 en "Producto": casi todo depende del producto, y por eso comparamos dentro de producto. Y las variables del MC4 tienen números altos en la última columna, por ejemplo la corona con 91: varían mucho entre rollos del mismo producto.
+>
+> O sea, había variación del MC4 que podría haber explicado algo. Simplemente no se refleja en el Skinpass.
 
 *Por qué la planteamos así:* Descarta una explicación alternativa del hallazgo 1.
 
@@ -297,7 +335,15 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> Si nos preguntan por el rodillo: comparamos cada pieza contra las de su misma campaña, mismo producto y ancho, y mismo operador. El asentamiento se ve en las primeras ~20 piezas.
+> Si nos preguntan por el rodillo, aquí está el detalle.
+>
+> Son cinco paneles: desviación de fuerza, desviación de bending, fuerza real, bending real y bending programado. En el eje horizontal está la posición de la pieza dentro de la campaña, en tramos: piezas 1 a 10, 11 a 20 y así. El tramo de referencia es el de las piezas 21 a 40, por eso ahí todo vale cero. Cada punto dice cuánto más o menos kN hay en ese tramo comparado con la referencia, y la banda sombreada es el margen de error.
+>
+> Comparamos cada pieza contra las de su misma campaña, con el mismo producto y ancho y el mismo operador. Así el efecto no se confunde con nada de eso.
+>
+> [Tercer panel.] La fuerza real arranca unos 78 kN abajo en las primeras 10 piezas y se normaliza hacia la pieza 20: ese es el asentamiento. [Primer panel.] Como el preset no lo anticipa, la desviación de fuerza arranca todavía más abajo, unos 98 kN.
+>
+> [Cuarto y quinto panel.] El bending real y el programado bajan juntos durante la campaña, de unos +86 a unos −45 kN. O sea, la baja del bending viene de la receta.
 >
 > El diámetro del rodillo, que cambia con cada rectificado, no mostró efecto.
 
@@ -316,7 +362,19 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> Aquí está el examen completo. Una aclaración honesta: la tasa de retención por peso de noviembre y diciembre la consultamos al diseñar la prueba, así que ese punto no fue totalmente "a ciegas". Los otros cuatro sí.
+> Aquí está el examen completo. Antes de abrir noviembre y diciembre escribimos cinco afirmaciones y qué resultado contaría como "se sostiene".
+>
+> Uno: el 60.8 % de los rollos que exceden su orden y no se dividen se retuvo, contra 0.10 % de los que sí se dividieron. Se sostiene.
+>
+> Dos: el MC4 no mejoró la predicción del bending; incluso la empeoró 1.2 puntos. Se sostiene.
+>
+> Tres: esperábamos que los datos del Skinpass sí la mejoraran, pero la empeoraron 6.1 puntos. No se sostiene, y lo reportamos.
+>
+> Cuatro: en las primeras piezas de la campaña, la desviación de fuerza fue 156 kN más baja, aún más que en el resto del año. Se sostiene.
+>
+> Cinco: la espera entre líneas subió la desviación de fuerza 66 kN por cada ~4 días, un poco más que los 49 del resto del año. Se sostiene.
+>
+> Una aclaración honesta: la tasa de retención por peso de noviembre y diciembre la consultamos al diseñar la prueba, así que ese punto no fue totalmente "a ciegas". Los otros cuatro sí.
 
 *Por qué la planteamos así:* Transparencia sobre el examen final.
 
@@ -329,9 +387,15 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> La comparación simple dice que más fuerza va con más defectos de forma. Cuando controlamos por todo lo demás, el efecto se va a cero.
+> Si nos preguntan por qué no decimos que la fuerza causa defectos, esta es la gráfica.
 >
-> Además, hicimos pruebas de control: le preguntamos al método por relaciones que no deberían existir. Encontró algunas, y eso significa que falta información.
+> Panel izquierdo. Cada renglón es una pregunta del tipo "si subo esta variable, ¿cuánto cambia la probabilidad de un defecto?". El eje está en puntos porcentuales; como referencia, la probabilidad base de un defecto de forma es de 0.24 %. La X negra es la comparación simple, sin controlar nada. El punto de color es nuestro método, que sí controla producto, MC4, campaña y lo demás; la línea es su margen de error.
+>
+> [Primer renglón.] En la comparación simple, más fuerza va con más defectos: la X está a la derecha. Con nuestro método, el punto cae en cero. El bending y la corona tampoco dan un efecto claro: sus líneas cruzan el cero.
+>
+> [Dos últimos renglones, en gris.] Estas son pruebas de control. Le preguntamos al método por relaciones que no deberían existir, como fuerza contra defectos metalúrgicos o contra retención por peso bajo. Debería dar cero, y no da cero. Eso nos dice que falta información, y por eso no afirmamos causa.
+>
+> Panel derecho. Es el efecto de los días de espera sobre la desviación de fuerza: unos 49 kN por cada ~4 días, con un margen de 40 a 59. Este lo consideramos más sólido, pero no perfecto. De sus dos pruebas de control, una dio cero. La otra dio un efecto muy pequeño, de 0.02 puntos de corona relativa, que no debería existir.
 
 *Por qué la planteamos así:* Respalda la lámina 10.
 
