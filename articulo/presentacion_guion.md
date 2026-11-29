@@ -95,32 +95,33 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 - **¿Por qué el análisis de esfuerzo es solo en modo Elongación?** Porque en modo Fuerza el preset de fuerza viene en 0: no hay un valor programado contra el cual medir la desviación. Esas piezas sí entran en el análisis de defectos.
 
 ## 4 · Cómo lo medimos (1:00)
-**Comparamos predicciones con y sin la información del MC4, y probamos en campañas y meses que el modelo no había visto**
+**Le dimos al modelo la información por capas y medimos cuánto mejora en cada paso**
 
-- Modelo 1: solo el producto y la orden → Modelo 2: + datos del MC4 → Modelo 3: + datos del Skinpass
-- Lo que mejora la predicción al agregar cada bloque es lo que ese bloque "explica"
-- Algoritmo: **LightGBM** (muchos árboles de decisión combinados); lo confirmamos con Ridge y Random Forest
-- **Entrenar y validar:** enero a octubre, 43,175 piezas en 581 campañas, repartidas en 5 grupos de campañas
-- **Prueba final:** noviembre y diciembre, 8,724 piezas, usadas una sola vez al terminar
+      1**Producto y orden**espesor, ancho, peso
+      →
+      2**+ datos del MC4**corona, acuñamiento, errores de espesor y ancho, temperaturas, espera
+      →
+      3**+ datos del Skinpass**rodillo, campaña, operador
+    Si del paso 1 al 2 la predicción casi no mejora, **el MC4 aporta poco**.
+    Algoritmo: LightGBM · calificado con campañas de rodillo que el modelo no vio
 
 **Guion (lo que decimos):**
 
-> Usamos **LightGBM, un algoritmo de machine learning que combina cientos de árboles de decisión pequeños**. Primero armamos un modelo que solo conoce el producto y la orden. Luego le agregamos todo lo que sabemos del rollo en el MC4: corona, acuñamiento, errores de espesor y ancho, temperaturas y días de espera. Después, lo que sabemos del Skinpass: rodillo, operador y campaña.
+> Para medirlo usamos **LightGBM, un algoritmo de machine learning**, y le dimos la información por capas.
 >
-> Si al agregar el MC4 la predicción mejora mucho, el MC4 importa. **Si casi no mejora, importa poco.**
+> [Caja 1.] Primero, solo el producto y la orden: espesor, ancho y peso. [Caja 2.] Luego, todo lo que sabemos del rollo en el MC4. [Caja 3.] Después, lo del Skinpass: rodillo, campaña y operador.
 >
-> Así dividimos los datos. Para este análisis usamos las 51,899 piezas que corrieron en modo Elongación, y las separamos por fecha: **de enero a octubre (43,175 piezas) para entrenar y validar**, y **noviembre y diciembre (8,724 piezas) para la prueba final**.
+> En cada paso medimos cuánto mejora la predicción. **Si al agregar el MC4 casi no mejora, el MC4 aporta poco.**
 >
-> Dentro de enero a octubre validamos por campañas de rodillo. Repartimos las 581 campañas en 5 grupos. El modelo aprende con 4 grupos y lo calificamos con el quinto, que nunca vio, y lo repetimos 5 veces cambiando el grupo. Así cada pieza se califica con un modelo que no conocía su campaña y no puede memorizarla.
->
-> Al final, con los modelos ya decididos, los probamos una sola vez con noviembre y diciembre.
+> Y para que el modelo no haga trampa, siempre lo calificamos con campañas de rodillo que no vio al aprender.
 
-*Por qué la planteamos así:* Sin esta lámina el público no sabe qué significa "explica poco" ni con qué datos se calificó. Evitamos términos como R² y usamos "cuánto mejora la predicción".
+*Por qué la planteamos así:* Una sola idea visual: tres capas de información y la regla para leer el resultado. El detalle de cómo se dividieron los datos queda en las preguntas, por si lo piden.
 
-*De dónde sale:* Modelos anidados M1 a M4: Notebook 04. Validación en 5 grupos de campañas (GroupKFold por campaña): Notebook 04, sección 3.1. División por fecha, 51,899 piezas en modo Elongación: 43,175 de enero a octubre y 8,724 de noviembre y diciembre: Notebook 03 (particiones), comprobado sobre data/analitica/base_analitica.parquet. Prueba final: Notebook 08.
+*De dónde sale:* Modelos anidados M1 (producto y orden), M2 (+ MC4) y M3 (+ Skinpass): Notebook 04. Validación con campañas no vistas (5 grupos de campañas): Notebook 04, sección 3.1.
 
 **Preguntas que podrían hacer:**
 
+- **¿Cómo dividieron los datos para entrenar y validar?** Usamos las 51,899 piezas en modo Elongación. Con las de enero a octubre (43,175 piezas, 581 campañas de rodillo) entrenamos y validamos: repartimos las campañas en 5 grupos, el modelo aprende con 4 y lo calificamos con el quinto, que nunca vio, y repetimos 5 veces. Noviembre y diciembre (8,724 piezas) los dejamos aparte y los usamos una sola vez al final, para comprobar los resultados.
 - **¿Qué tipo de modelo usaron?** El principal es LightGBM, un método que combina muchos árboles de decisión; es de los más usados para datos de planta porque capta relaciones no lineales. Para no depender de él, repetimos todo con modelos más simples (regresión) y con otro tipo de árboles (lámina 9).
 - **¿Por qué no entrenar con todo el año?** Porque entonces no tendríamos un examen honesto. Si el modelo ya vio noviembre y diciembre, no podemos saber si funciona con datos nuevos.
 - **¿Por qué calificar con campañas que el modelo no vio, y no con piezas al azar?** Porque las piezas de una misma campaña se parecen mucho. Si mezclamos piezas al azar, el modelo reconoce la campaña y parece que acierta, pero solo está memorizando. Es la trampa 3 de la lámina 8.
