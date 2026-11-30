@@ -76,11 +76,11 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 > **Lo que pasa:** Ternium quería saber cuál es la mejor receta para cada rollo. Con datos históricos eso no se puede probar, porque cada producto siempre corrió con su receta. Lo que sí podemos medir es **si lo que trae el rollo del MC4 ayuda a anticipar cuánto corrige el Skinpass**. Y para que la comparación sea justa, siempre comparamos rollos del mismo producto.
 >
-> **Cómo leer la gráfica:** cada barra reparte en 100 las diferencias entre piezas. Lo gris es lo que se explica solo con saber el producto; lo azul, lo que cambia entre rollos del mismo producto. Los recuadros naranjas marcan los tres datos que importan.
+> **Cómo leer la gráfica:** cada barra reparte en 100 las diferencias entre piezas. Lo gris es lo que se explica solo con saber el producto; lo azul, lo que cambia entre rollos del mismo producto. Los recuadros naranjas marcan los dos datos que vamos a usar.
 >
 > [Desviación de la fuerza.] **84 de 100 lo explica el producto.** Por eso comparamos siempre dentro del mismo producto: si no, el producto se lo llevaría todo.
 >
-> [Desviación del bending y corona.] **El bending varía 93 de 100 y la corona 91 de 100 entre rollos del mismo producto.** Los rollos llegan distintos y el Skinpass los corrige distinto. La pregunta es si una cosa explica la otra, y eso lo vemos en las siguientes láminas.
+> [Corona.] **La corona varía 91 de 100 entre rollos del mismo producto, y el bending también (93).** Los rollos llegan distintos y el Skinpass los corrige distinto. La pregunta es si una cosa explica la otra, y eso lo vemos en las siguientes láminas.
 
 *Por qué la planteamos así:* Pasamos de una pregunta de "receta óptima", que los datos no pueden contestar, a una que sí pueden contestar y que sirve para la misma decisión. La gráfica justifica las dos decisiones clave: comparar dentro del mismo producto (84) y que el MC4 tenía variación para explicar algo (91).
 
