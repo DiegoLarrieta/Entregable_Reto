@@ -74,13 +74,13 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Guion (lo que decimos):**
 
-> La pregunta original era cuál es la mejor receta. Con datos históricos no se puede responder, porque cada producto siempre corrió con su receta. Lo que sí podemos medir es **si lo que trae el rollo del MC4 ayuda a anticipar cuánto corrige el Skinpass y cuántos defectos salen**.
+> **Lo que pasa:** Ternium quería saber cuál es la mejor receta para cada rollo. Con datos históricos eso no se puede probar, porque cada producto siempre corrió con su receta. Lo que sí podemos medir es **si lo que trae el rollo del MC4 ayuda a anticipar cuánto corrige el Skinpass**. Y para que la comparación sea justa, siempre comparamos rollos del mismo producto.
 >
-> **Cómo leer la gráfica:** cada barra son 100 partes de diferencia entre piezas. Gris: lo que se explica solo con saber el producto. Azul: lo que varía entre rollos del mismo producto.
+> **Cómo leer la gráfica:** cada barra reparte en 100 las diferencias entre piezas. Lo gris es lo que se explica solo con saber el producto; lo azul, lo que cambia entre rollos del mismo producto. Los recuadros naranjas marcan los tres datos que importan.
 >
-> [Desviación de la fuerza.] **84 de 100 lo explica el producto.** Por eso comparamos siempre rollos del mismo producto: si no, el producto se lleva todo.
+> [Desviación de la fuerza.] **84 de 100 lo explica el producto.** Por eso comparamos siempre dentro del mismo producto: si no, el producto se lo llevaría todo.
 >
-> [Corona.] **91 de 100 varía dentro del mismo producto.** O sea, el MC4 sí trae diferencias entre rollos que podrían explicar algo. En la siguiente lámina vemos cómo lo medimos.
+> [Desviación del bending y corona.] **El bending varía 93 de 100 y la corona 91 de 100 entre rollos del mismo producto.** Los rollos llegan distintos y el Skinpass los corrige distinto. La pregunta es si una cosa explica la otra, y eso lo vemos en las siguientes láminas.
 
 *Por qué la planteamos así:* Pasamos de una pregunta de "receta óptima", que los datos no pueden contestar, a una que sí pueden contestar y que sirve para la misma decisión. La gráfica justifica las dos decisiones clave: comparar dentro del mismo producto (84) y que el MC4 tenía variación para explicar algo (91).
 
@@ -119,6 +119,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 
 **Preguntas que podrían hacer:**
 
+- **¿No se mezclan rollos de la misma colada entre entrenamiento y prueba?** Sí pasaba: una colada se reparte en varios programas, y 865 coladas tenían piezas en los dos periodos. Lo comprobamos repitiendo la prueba de noviembre y diciembre sin esas piezas: el MC4 sigue sin mejorar la predicción del bending (−2.2 puntos). La fuga por colada no estaba escondiendo nada.
 - **¿Cómo dividieron los datos para entrenar y validar?** Usamos las 51,899 piezas en modo Elongación. Con las de enero a octubre (43,175 piezas, 581 campañas de rodillo) entrenamos y validamos: repartimos las campañas en 5 grupos, el modelo aprende con 4 y lo calificamos con el quinto, que nunca vio, y repetimos 5 veces. Noviembre y diciembre (8,724 piezas) los dejamos aparte y los usamos una sola vez al final, para comprobar los resultados.
 - **¿Qué tipo de modelo usaron?** El principal es LightGBM, un método que combina muchos árboles de decisión; es de los más usados para datos de planta porque capta relaciones no lineales. Para no depender de él, repetimos todo con modelos más simples (regresión) y con otro tipo de árboles (lámina 9).
 - **¿Por qué no entrenar con todo el año?** Porque entonces no tendríamos un examen honesto. Si el modelo ya vio noviembre y diciembre, no podemos saber si funciona con datos nuevos.
@@ -151,6 +152,7 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 - **Si el Skinpass anticipa 12 de 100, ¿qué pasa con las otras 88?** No se pueden anticipar con los datos que hay. Faltan cosas que probablemente explican mucho: la planeza real de la lámina, los ajustes que hace el operador y la velocidad. Por eso recomendamos registrarlas.
 - **Si la espera entre líneas da +49 kN, ¿por qué el MC4 solo agrega 0.6 puntos en la fuerza?** Porque las dos cosas son ciertas a la vez. El efecto de la espera es real, pero pequeño comparado con lo mucho que varía la desviación de fuerza: entre rollos del mismo producto, la desviación típica es de unos 490 kN, y 49 kN es una décima parte de eso. Un efecto real puede ser demasiado pequeño para mejorar mucho una predicción.
 - **¿Por qué la base del bending anticipa cero?** Porque el bending casi no depende del producto: el 93 % de sus diferencias ocurre entre rollos del mismo producto. Saber el producto, el espesor y el ancho no ayuda a anticiparlo.
+- **¿Y en la fuerza, de verdad el MC4 no aporta nada?** En enero a octubre aporta menos de 1 punto. En noviembre y diciembre aportó unos 6 puntos, con o sin coladas compartidas. Es compatible con el efecto de los días de espera, que en esos meses fue mayor. Por eso decimos que la conclusión es firme para el bending y que en la fuerza hay un aporte modesto que conviene seguir.
 - **¿Y para los defectos, cuánto mejora el MC4?** Nada. Por ejemplo, en la etiqueta automática de defectos el modelo sin MC4 detecta 9.7 veces mejor que el azar; al agregar el MC4 queda en 9.3. En las retenciones que registra el inspector tampoco mejora.
 
 ## 6 · Hallazgo 2 (1:30)
