@@ -67,20 +67,26 @@ Francisco Vaquera · Armando Calzada · María José Vital · Luis Diego Domingu
 - **¿Por qué separar las retenciones por peso de las de defecto?** Porque no son un problema del acero. Según la Propuesta metodológica, entre el 70 y el 80 % de los rollos retenidos por peso sí cumplían su tolerancia en el MC4. Si las mezclamos con los defectos, parecería que el MC4 causa defectos cuando en realidad es un tema de planeación.
 - **Si el MC4 hace casi 150 mil rollos, ¿por qué solo 58 mil piezas en el Skinpass?** Porque no todos los rollos del MC4 van al Skinpass; muchos van a otros destinos. Y un rollo puede dar más de una pieza en el Skinpass: las 57,099 piezas unidas vienen de 48,143 rollos.
 
-## 3 · La pregunta que sí podemos responder (1:00)
-**Rollos del mismo producto llegan distintos del MC4 y el Skinpass los corrige distinto: ¿lo primero explica lo segundo?**
+## 3 · La pregunta que sí podemos responder (1:30)
+**No podemos probar recetas nuevas, pero sí medir si lo que trae el rollo del MC4 ayuda a anticipar el Skinpass**
 
-Gráfica por elegir: ver las opciones aquí abajo.
+*Figura:* `figuras/01_producto_vs_dentro.png`
 
 **Guion (lo que decimos):**
 
-> No podemos probar recetas nuevas, pero sí podemos ver esto: **rollos del mismo producto llegan distintos del MC4 y el Skinpass los corrige distinto. ¿Lo primero explica lo segundo?**
+> **Lo que pasa:** Ternium quería saber cuál es la mejor receta para cada rollo. Con datos históricos eso no se puede probar, porque cada producto siempre corrió con su receta. Lo que sí podemos medir es **si lo que trae el rollo del MC4 ayuda a anticipar cuánto corrige el Skinpass**. Y para que la comparación sea justa, siempre comparamos rollos del mismo producto.
 >
-> [Luego, la línea de guion de la gráfica que elijan.]
+> **Cómo leer la gráfica:** cada barra es una variable. Piensen en todas las diferencias que hay entre las piezas en esa variable. La parte gris es la que se explica solo con saber de qué producto es la pieza. La parte azul es lo que cambia entre rollos del mismo producto, aunque en papel sean iguales. Los dos recuadros naranjas son los datos que nos importan.
+>
+> [Desviación de la fuerza.] **84 de 100 es gris: casi toda la diferencia en la fuerza viene de qué producto es.** Por eso comparamos siempre dentro del mismo producto; si no, el producto se lo llevaría todo.
+>
+> [Corona.] **La corona es casi toda azul (91): el MC4 sí entrega rollos distintos aunque sean del mismo producto.**
+>
+> [Desviación del bending.] Y lo que corrige el Skinpass en el bending también cambia de rollo a rollo (93). Entonces la pregunta es: ¿los rollos que llegan con más corona son los que más se corrigen? Eso lo respondemos en la lámina 5.
 
-*Por qué la planteamos así:* Una sola idea. La gráfica se elige entre las opciones de abajo (Notebook 10).
+*Por qué la planteamos así:* Pasamos de una pregunta de "receta óptima", que los datos no pueden contestar, a una que sí pueden contestar y que sirve para la misma decisión. La gráfica justifica dos cosas: comparar dentro del mismo producto (84) y que el MC4 tiene variación que podría explicar algo (91).
 
-*De dónde sale:* Gráficas: notebooks/10_Graficas_Lamina3.ipynb (figuras/lamina3/). Producto de ejemplo: SAE J403 · C071TM · 1.5–2.0 mm, enero-octubre 2025.
+*De dónde sale:* Pregunta: Propuesta de Validación Metodológica, sección 1. Figura: Notebook 01, celda «Figura para presentar» (figuras/01_producto_vs_dentro.png), a partir de resultados/01_varianza_entre_dentro.csv.
 
 **Preguntas que podrían hacer:**
 
